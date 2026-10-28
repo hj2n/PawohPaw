@@ -19,4 +19,5 @@
 | 10-26 | 이어 학습 처리 성능 | `eval_runs/run_perf_1026.sh`, `make_sheet_1026.py`, `make_sheet_perf_1026.py` | 시트 E-075~E-103 |
 | 10-26 | 비스듬 보행 판별, 카메라 오차 합성 확인 그림 | `normalize/oblique_sheet.py`, `synth_sheet.py` (본체는 `ai/normalize/oblique.py`, `synth_camera.py`) | `docs/normalize/` |
 | 10-28 | 기업 정답(260820, 제니 한 마리)·와우와우가 오토라벨에서 관절을 어느 방향으로 옮겼나: 통계, 겹쳐 보기, 나란히 보기 | `labels/direction_stats.py`, `gt_overlays.py`, `gt_side_by_side.py`, `ww_overlays.py`, `ww_compare.py` | 무릎은 반대 방향(기업 머리 쪽, 와우와우 꼬리 쪽), 기업은 몸통 점을 0~5%만 고침 |
-| 10-28 | 와우와우 30장을 기업 방식으로 다시 라벨링할 표본 (CVAT 태스크 18) | `labels/select30.py` | 라벨링 중 |
+| 10-28 | 와우와우 30장을 기업 방식으로 다시 라벨링할 표본 (CVAT 태스크 18) | `labels/select30.py` | 25장 사용(unusable 2·미검토 3 제외), 장당 카메라 쪽 9점 중 2.1점만 고침 |
+| 10-28 | 그 25장으로 머리만·전체 학습 × 3시드, 같은 장 오토라벨 대조군, 제니 221건 채점 (`cv/` 틀 사용) | `finetune/prep_ww30.py`, `run_ww30.sh` | 머리만: 라벨 7.95° vs 대조군 8.23°(flip 8.22° vs 8.48°). 대조군은 이겼지만 fs-v4(8.02°, flip 7.89°)는 못 이김 |

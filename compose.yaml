@@ -46,6 +46,29 @@ services:
   web-green:
     <<: *web
 
+  # 분석 API. 작업 상태를 메모리(JOBS)와 디스크에 같이 둔다. 그래서 blue-green 대상이 아니고 한 벌만 띄우며, uvicorn 워커도 1개다
+  # (워커를 늘리면 끝난 작업이 다른 워커에서 계속 running 으로 보이고, 재시작 복구가 남의 작업을 INTERRUPTED 로 바꾼다)
+  # 내부 네트워크 전용(ports 미공개). 팀 서비스는 ANALYSIS_API_BASE_URL=http://analysis-api:8010 으로 붙는다
+  analysis-api:
+    build:
+      context: .
+      dockerfile: analysis_api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ANALYSIS_API_KEY: ${ANALYSIS_API_KEY:-}
+      ANALYSIS_UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-100}    # 팀 서비스 UPLOAD_MAX_MB, nginx client_max_body_size 와 같은 값
+      ANALYSIS_POSE_SOURCE: ${ANALYSIS_POSE_SOURCE:-sample}
+    volumes:
+      - analysis-data:/data/analysis_api     # 영상·결과·analyses.jsonl. 다시 만들어도 남는다(Dockerfile 의 ANALYSIS_STORAGE_DIR)
+      # track 모드(ANALYSIS_POSE_SOURCE=track)는 관절점 파일이 필요하다. 기업 데이터라 이미지에 없으므로 서버에 올려 두고 붙인다
+      # - ./data/tracks:/app/data/tracks:ro
+    healthcheck:       # Dockerfile 의 30초 간격은 deploy.sh 의 --wait 가 너무 오래 기다리게 한다
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8010/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
   postgres:
     image: postgres:17-alpine
     restart: unless-stopped
@@ -76,4 +99,5 @@ volumes:
   postgres-data:
   redis-data:
   api-data:
+  analysis-data:
   upstream:

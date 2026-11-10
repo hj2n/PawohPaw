@@ -32,3 +32,24 @@ export async function savePdf(url: string, fileName: string): Promise<SaveHow> {
   await Share.share({ title: fileName, files: [written.uri] })
   return 'shared'
 }
+
+/** 만든 PDF(화면 보고서를 뜬 것) 저장. 앱은 캐시 폴더에 써서 공유 시트로, 브라우저는 파일로 내려받는다 */
+export async function savePdfBlob(blob: Blob, fileName: string): Promise<SaveHow> {
+  if (!Capacitor.isNativePlatform()) {
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${safeName(fileName)}.pdf`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    return 'opened'
+  }
+  const data = await blobToBase64(blob)
+  const { Filesystem, Directory } = await import('@capacitor/filesystem')
+  const { Share } = await import('@capacitor/share')
+  const written = await Filesystem.writeFile({ path: `${safeName(fileName)}.pdf`, data, directory: Directory.Cache })
+  await Share.share({ title: fileName, files: [written.uri] })
+  return 'shared'
+}

@@ -5,6 +5,8 @@
  * 촬영: 디자인의 촬영 화면에서 촬영 버튼을 누르면 기기 카메라(파일 입력 capture)가 열린다.
  */
 import * as camera from '../../app/camera'
+import { paperToPdf } from '../../app/paperPdf'
+import { savePdfBlob } from '../../app/pdfSave'
 import { AppReport } from './AppReport'
 import { SessionThumb } from './SessionThumb'
 import { ApiError } from '../../api/client'
@@ -178,17 +180,23 @@ export class AppProto extends DCLogic<Props, any> {
     this.setState({ capDog: cur.id, sessW: '' })
     this.nav('capSelect')
   }
-  /** 회차 결과 화면의 보호자용·수의사용 PDF 버튼(보고서 화면의 PDF 받기와 같은 흐름) */
+  /** 보호자용·수의사용 PDF: 화면에 보이는 보고서 종이([data-report-paper])를 그대로 PDF 로 떠서 저장한다(서버 PDF 를 쓰지 않는다).
+   *  다른 판본을 누르면 잠깐 그 판본으로 바꿔 그린 뒤 뜨고 되돌린다 */
   savePdfOf = async (R: DRes | undefined, edition: 'OWNER' | 'VET') => {
-    const rep = this.props.reports?.reports.find((x) => x.edition === edition)
-    if (!R || !rep || rep.status !== 'DONE' || !rep.download_url) return this.toast(rep && rep.status === 'FAILED' ? '보고서를 만들지 못했습니다. 보고서 화면에서 다시 만들기를 눌러 주세요' : '보고서를 만드는 중입니다. 잠시 뒤 다시 눌러 주세요')
-    if (isDemo()) return this.toast('체험 모드에서는 PDF를 받을 수 없습니다. 체험 모드를 끝내고 로그인하면 받을 수 있습니다')
+    if (!R) return
     if (this.state.pdfBusy) return
-    this.setState({ pdfBusy: true }); this.toast('PDF를 준비하는 중입니다')
+    this.setState({ pdfBusy: true }); this.toast('PDF를 만드는 중입니다')
+    const want = edition === 'VET' ? 'v' : 'g', prev = this.state.repType
     const name = `${R.measured_on.replace(/-/g, '').slice(2)} ${this.props.data.dogs.find((d) => d.id === R.dog)?.name ?? ''} 분석 결과 (${edition === 'VET' ? '수의사용' : '보호자용'})`
-    try { const how = await this.props.openFile(rep.download_url, name); this.toast(how === 'shared' ? 'PDF를 저장할 곳을 골라 주세요' : 'PDF를 내려받는 중입니다') }
-    catch { this.toast('PDF를 받지 못했습니다. 잠시 후 다시 시도해 주세요') }
-    finally { this.setState({ pdfBusy: false }) }
+    try {
+      if (prev !== want) await new Promise<void>((ok) => this.setState({ repType: want }, () => ok()))
+      await new Promise((ok) => setTimeout(ok, 300)) // 그래프·그림이 다 그려질 때까지
+      const paper = document.querySelector<HTMLElement>('[data-report-paper]')
+      if (!paper) throw new Error('no paper')
+      const how = await savePdfBlob(await paperToPdf(paper), name)
+      this.toast(how === 'shared' ? 'PDF를 저장할 곳을 골라 주세요' : 'PDF를 내려받았습니다')
+    } catch { this.toast('PDF를 만들지 못했습니다. 잠시 후 다시 시도해 주세요') }
+    finally { this.setState(prev !== want ? { repType: prev, pdfBusy: false } : { pdfBusy: false }) }
   }
   /** 가로로 돌리라는 안내는 앱을 켠 뒤 처음 한 번만(16번 찍을 때마다 1.5초씩 기다리지 않게) */
   rotSeen = false
@@ -720,17 +728,7 @@ export class AppProto extends DCLogic<Props, any> {
       regenRep: async () => { if (!R || !rep) return this.toast('아직 보고서가 없습니다'); try { await this.props.actions.regenerateReport(R.id, rep.id); this.toast('보고서를 다시 만들고 있습니다') } catch (e) { this.toast(errMsg(e, '지금은 다시 만들 수 없습니다')) } },
       // 회차 결과 화면에서 바로 PDF(11-06): 보고서 화면을 한 번 더 거치지 않게
       savePdfG: () => this.savePdfOf(R, 'OWNER'), savePdfV: () => this.savePdfOf(R, 'VET'),
-      saveRep: async () => {
-        if (!rep || rep.status !== 'DONE' || !rep.download_url) return this.toast(rep && rep.status === 'FAILED' ? '보고서를 만들지 못했습니다. 다시 만들기를 눌러 주세요' : '보고서를 만드는 중입니다. 잠시 뒤 다시 눌러 주세요')
-        if (isDemo()) return this.toast('체험 모드에서는 PDF를 받을 수 없습니다. 체험 모드를 끝내고 로그인하면 받을 수 있습니다')
-        if (s.pdfBusy) return
-        this.setState({ pdfBusy: true }); this.toast('PDF를 준비하는 중입니다')
-        // 파일명은 웹과 같게: "261108 보리 분석 결과 (보호자용)"
-        const name = `${(R?.measured_on ?? '').replace(/-/g, '').slice(2)} ${R ? (dogById(R.dog)?.name ?? '') : ''} 분석 결과 (${s.repType === 'v' ? '수의사용' : '보호자용'})`
-        try { const how = await this.props.openFile(rep.download_url, name); this.toast(how === 'shared' ? 'PDF를 저장할 곳을 골라 주세요' : 'PDF를 내려받는 중입니다') }
-        catch { this.toast('PDF를 받지 못했습니다. 잠시 후 다시 시도해 주세요') }
-        finally { this.setState({ pdfBusy: false }) }
-      },
+      saveRep: () => this.savePdfOf(R, s.repType === 'v' ? 'VET' : 'OWNER'),
 
       cp, cmpSegs: seg([['base', '기준 회차 대비'], ['prev', '직전 회차 대비']], this.props.ui.cmp, (k) => this.props.setUi({ cmp: k as 'base' | 'prev' })),
       trendKs: [['rom', '무릎 가동 범위'], ['stride', '걸음 길이'], ['stance', '입각기 비율'], ['sym', '대칭 지수']].map(([k, label]) => { const on = this.props.ui.tk === k; return { label, bg: on ? '#1B2433' : '#fff', c: on ? '#fff' : '#3A4250', bd: on ? '#1B2433' : '#ECE8E2', pick: () => this.props.setUi({ tk: k }) } }),

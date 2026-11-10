@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { css } from '../../app/css'
 import { ApiError, api, fileHref, type ReportOut } from '../../api/client'
+import { downloadBlob, paperToPdf } from '../../app/paperPdf'
 
 const BTN = 'height:44px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #E2DCD3;display:flex;align-items:center;font-size:15px;font-weight:700'
 const MAIN = 'height:44px;padding:0 18px;border-radius:12px;background:#D2601A;color:#fff;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer'
@@ -20,6 +21,25 @@ export function PrintPdf({ fileName }: { fileName?: string }) {
     window.print()
   }
   return <div className="hv-orange" onClick={print} style={css(MAIN)}>PDF 내려받기</div>
+}
+
+/** 화면에 보이는 보고서 종이(.print-paper)를 그대로 PDF 파일로 내려받는다. 서버 PDF 와 달리 화면과 모양이 같다 */
+export function ScreenPdf({ fileName }: { fileName?: string }) {
+  const [busy, setBusy] = useState(false)
+  const save = async () => {
+    if (busy) return
+    const paper = document.querySelector<HTMLElement>('.print-main .print-paper')
+    if (!paper) return window.ppToast('보고서를 찾지 못했습니다. 화면을 새로 고친 뒤 다시 눌러 주세요')
+    setBusy(true)
+    try {
+      downloadBlob(await paperToPdf(paper), fileName || '분석 결과')
+    } catch {
+      window.ppToast('PDF를 만들지 못했습니다. 잠시 후 다시 시도해 주세요')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return <div className="hv-orange" onClick={save} style={css(MAIN + (busy ? ';opacity:.6;cursor:wait' : ''))}>{busy ? 'PDF 만드는 중…' : 'PDF 내려받기'}</div>
 }
 
 export function ServerPdf({ sessionId, edition, fileName }: { sessionId: string; edition: 'OWNER' | 'VET'; fileName?: string }) {

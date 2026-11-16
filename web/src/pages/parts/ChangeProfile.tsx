@@ -7,9 +7,9 @@ import { css } from '../../app/css'
 import type { Account, Result } from '../../store/types'
 import { geom, gaitCode, JUDGE_LABEL, profileFromServer, profileLocal, type ProfileJudge, type ProfileView } from '../../views/changeProfile'
 
-const COLOR: Record<ProfileJudge, string> = { INCREASE: '#D2601A', DECREASE: '#3A4250', WITHIN_RANGE: '#C9C3BA', VALUE_ONLY: '#C9C3BA' }
+const COLOR: Record<ProfileJudge, string> = { INCREASE: '#3AA0CD', DECREASE: '#3A4250', WITHIN_RANGE: '#BCC2C7', VALUE_ONLY: '#BCC2C7' }
 const CHIP: Record<ProfileJudge, [string, string]> = {
-  INCREASE: ['#FCEEE3', '#A8481A'], DECREASE: ['#E9EBEE', '#3A4250'], WITHIN_RANGE: ['#F2EFEA', '#5B6472'], VALUE_ONLY: ['#fff', '#5B6472'],
+  INCREASE: ['#E6F4FA', '#24789F'], DECREASE: ['#E9EBEE', '#3A4250'], WITHIN_RANGE: ['#EBEEF1', '#5B6472'], VALUE_ONLY: ['#fff', '#5B6472'],
 }
 const korDate = (iso: string) => {
   const [, m, d] = iso.split('-')
@@ -108,7 +108,7 @@ export function ChangeProfile({ acct, r, gait, fromServer, onSettled, spark = tr
         <span><span style={css(`display:inline-block;width:12px;height:8px;border-radius:2px;background:${COLOR.INCREASE};margin-right:5px`)}></span>증가</span>
         <span><span style={css(`display:inline-block;width:12px;height:8px;border-radius:2px;background:${COLOR.DECREASE};margin-right:5px`)}></span>감소</span>
         <span><span style={css(`display:inline-block;width:12px;height:8px;border-radius:2px;background:${COLOR.WITHIN_RANGE};margin-right:5px`)}></span>범위 안</span>
-        <span><span style={css('display:inline-block;width:12px;height:8px;border-radius:2px;background:#ECE8E2;margin-right:5px')}></span>오차 범위</span>
+        <span><span style={css('display:inline-block;width:12px;height:8px;border-radius:2px;background:#E4E8EA;margin-right:5px')}></span>오차 범위</span>
       </div>
       <div style={css('display:flex;flex-direction:column')}>
         {view.rows.map((x, i) => {
@@ -116,15 +116,15 @@ export function ChangeProfile({ acct, r, gait, fromServer, onSettled, spark = tr
           const band = x.tol != null ? geom(x.tol, view.scale) : null
           const faded = x.j === 'VALUE_ONLY'
           return (
-            <div key={i} style={css(`display:grid;grid-template-columns:118px 1fr 92px 64px ${showSpark ? '64px' : '0px'};gap:10px;align-items:center;padding:7px 0;border-top:${i ? '1px solid #F2EFEA' : 'none'}`)}>
+            <div key={i} style={css(`display:grid;grid-template-columns:118px 1fr 92px 64px ${showSpark ? '64px' : '0px'};gap:10px;align-items:center;padding:7px 0;border-top:${i ? '1px solid #EBEEF1' : 'none'}`)}>
               <span style={css('font-size:14px;font-weight:600;white-space:nowrap')}>{x.joint} <span style={css('font-weight:500;color:#5B6472')}>{x.side}</span></span>
               <div style={css('position:relative;height:14px')} title={`기준 ${x.base}° → 이번 ${x.target}°`}>
-                {band ? <span style={css(`position:absolute;top:0;bottom:0;left:${50 - band.width}%;width:${band.width * 2}%;background:#ECE8E2;border-radius:3px`)}></span> : null}
+                {band ? <span style={css(`position:absolute;top:0;bottom:0;left:${50 - band.width}%;width:${band.width * 2}%;background:#E4E8EA;border-radius:3px`)}></span> : null}
                 <span style={css('position:absolute;top:-2px;bottom:-2px;left:50%;width:1px;background:#A0A7B2')}></span>
                 <span style={css(`position:absolute;top:3px;height:8px;left:${bar.left}%;width:${Math.max(bar.width, 0.6)}%;background:${COLOR[x.j]};opacity:${faded ? 0.45 : 1};border-radius:2px`)}></span>
               </div>
               <span style={css('font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums')}>{fmt(x.diff)}</span>
-              <span style={css(`justify-self:start;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;background:${CHIP[x.j][0]};color:${CHIP[x.j][1]};border:${x.j === 'VALUE_ONLY' ? '1px solid #E2DCD3' : 'none'}`)}>{JUDGE_LABEL[x.j]}</span>
+              <span style={css(`justify-self:start;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;background:${CHIP[x.j][0]};color:${CHIP[x.j][1]};border:${x.j === 'VALUE_ONLY' ? '1px solid #D5DBE0' : 'none'}`)}>{JUDGE_LABEL[x.j]}</span>
               {showSpark ? <Sparkline vals={sparks[`${x.code}|${x.limb}`] ?? []} /> : <span></span>}
             </div>
           )

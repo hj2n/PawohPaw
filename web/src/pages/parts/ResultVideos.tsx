@@ -9,8 +9,8 @@ import { css } from '../../app/css'
 const SIDE: Record<string, string> = { LEFT: '왼쪽', RIGHT: '오른쪽' }
 const VALIDITY: Record<string, [string, string, string]> = {
   VALID: ['유효', '#E8F3EC', '#2E7D4F'],
-  PARTIAL: ['일부 유효', '#FCEEE3', '#A8481A'],
-  INVALID: ['무효', '#F1ECE5', '#5B6472'],
+  PARTIAL: ['일부 유효', '#E6F4FA', '#24789F'],
+  INVALID: ['무효', '#E7ECEF', '#5B6472'],
 }
 
 /** 촬영 하나의 카메라 쪽: 통과들의 camera_side 중 많은 쪽 */
@@ -77,7 +77,7 @@ export function ResultVideos({ sessionId }: { sessionId: string }) {
   else body = <span style={css('font-size:14px;color:#5B6472')}>결과 영상을 만드는 중입니다. 잠시 뒤 자동으로 나타납니다.</span>
 
   return (
-    <section className="no-print" style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px')}>
+    <section className="no-print" style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px')}>
       <div style={css('display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap')}>
         <b style={css('font-size:15px')}>결과 영상</b>
         <span style={css('font-size:13px;color:#5B6472')}>AI가 찾은 관절점과 골격을 영상 위에 그렸습니다. 사람 얼굴은 가렸습니다</span>
@@ -89,7 +89,7 @@ export function ResultVideos({ sessionId }: { sessionId: string }) {
           const val = s.validity ? VALIDITY[s.validity] : null
           return (
             <button key={s.id} type="button" onClick={() => setPick(s.id)}
-              style={css(`height:44px;padding:0 12px;border-radius:9px;border:1px solid ${on ? '#D2601A' : '#E2DCD3'};background:${on ? '#FFF4EC' : '#fff'};color:${on ? '#A8481A' : '#3A4250'};font-size:13px;font-weight:${on ? 700 : 600};display:flex;align-items:center;gap:6px;cursor:pointer`)}>
+              style={css(`height:44px;padding:0 12px;border-radius:9px;border:1px solid ${on ? '#3AA0CD' : '#D5DBE0'};background:${on ? '#F1F4F6' : '#fff'};color:${on ? '#24789F' : '#3A4250'};font-size:13px;font-weight:${on ? 700 : 600};display:flex;align-items:center;gap:6px;cursor:pointer`)}>
               {s.seq_no}번{side ? `, ${SIDE[side] ?? side}` : ''}
               {val ? <span style={css(`padding:1px 6px;border-radius:6px;background:${val[1]};color:${val[2]};font-size:12px;font-weight:700`)}>{val[0]}</span> : null}
             </button>

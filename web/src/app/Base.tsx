@@ -167,7 +167,7 @@ export function Base({ acct, me, nav = '', q = '', toast = '', jobId = '', topba
         </defs>
       </svg>
 
-      <div className="page-bg" style={{ overflowX: 'clip', minHeight: '100vh', background: '#FAF9F6', position: 'relative' }}>
+      <div className="page-bg" style={{ overflowX: 'clip', minHeight: '100vh', background: '#F7F8F9', position: 'relative' }}>
         {topbar !== undefined ? topbar || null : acct ? <TopBar acct={acct} nav={nav} q={q} /> : null}
         {children}
       </div>
@@ -178,7 +178,7 @@ export function Base({ acct, me, nav = '', q = '', toast = '', jobId = '', topba
 
       {SHOW_JUMPS && (
         <div className="no-print" style={{ position: 'fixed', left: 20, bottom: 20, zIndex: 70, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-          <div id="jumpMenu" style={{ width: 220, maxHeight: '60vh', overflow: 'auto', background: '#fff', border: '1px solid #E2DCD3', borderRadius: 14, boxShadow: '0 16px 40px rgba(27,36,51,.16)', padding: 6, display: jumpOpen ? 'flex' : 'none', flexDirection: 'column' }}>
+          <div id="jumpMenu" style={{ width: 220, maxHeight: '60vh', overflow: 'auto', background: '#fff', border: '1px solid #D5DBE0', borderRadius: 14, boxShadow: '0 16px 40px rgba(27,36,51,.16)', padding: 6, display: jumpOpen ? 'flex' : 'none', flexDirection: 'column' }}>
             {JUMPS.map(([label], i) => <a key={i} className="lk hv-menu" href={link(`/jump/${i}`)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 8, display: 'flex', alignItems: 'center', fontSize: 14 }}>{label}</a>)}
           </div>
           <div id="jumpBtn" onClick={() => setJumpOpen(!jumpOpen)} style={{ height: 40, padding: '0 14px', borderRadius: 20, background: '#1B2433', color: '#fff', display: 'flex', alignItems: 'center', fontSize: 13, fontWeight: 700, cursor: 'pointer', boxShadow: '0 6px 18px rgba(27,36,51,.25)' }}>화면 바로가기</div>
@@ -200,7 +200,7 @@ export function Base({ acct, me, nav = '', q = '', toast = '', jobId = '', topba
 function TopBar({ acct, nav, q }: { acct: Account; nav: string; q: string }) {
   const navigate = useNavigate()
   return (
-    <header className="no-print" style={{ position: 'sticky', top: 0, zIndex: 20, background: 'rgba(250,243,231,.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid #ECE8E2' }}>
+    <header className="no-print" style={{ position: 'sticky', top: 0, zIndex: 20, background: 'rgba(237,243,248,.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid #E4E8EA' }}>
       <div style={{ padding: '0 25px', height: 74, display: 'flex', alignItems: 'center', gap: 28 }}>
         <a className="lk" href={link('/home')} style={{ display: 'flex', alignItems: 'center', minHeight: 44, gap: 8, fontSize: 18, fontWeight: 800, letterSpacing: '-0.4px', flex: 'none' }}><img src={staticUrl('assets/logo.png')} alt="" style={{ width: 30, height: 30, objectFit: 'contain' }} />Paw oh Paw</a>
         {/* 가운데 검색: 어느 화면에서든 이름·동물번호·특이사항·메모·진단·보호자로 찾는다 */}
@@ -210,13 +210,13 @@ function TopBar({ acct, nav, q }: { acct: Account; nav: string; q: string }) {
             const v = String(new FormData(e.currentTarget).get('q') || '')
             navigate(v ? `/home?q=${encodeURIComponent(v)}` : '/home')
           }}>
-          <label style={{ width: '100%', maxWidth: 560, height: 44, borderRadius: 22, border: '1px solid #E2DCD3', background: '#fff', display: 'flex', alignItems: 'center', gap: 8, padding: '0 16px', color: '#7A808A' }}>
+          <label style={{ width: '100%', maxWidth: 560, height: 44, borderRadius: 22, border: '1px solid #D5DBE0', background: '#fff', display: 'flex', alignItems: 'center', gap: 8, padding: '0 16px', color: '#7A808A' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" style={{ flex: 'none' }}><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8"></circle><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"></path></svg>
             <input name="q" key={q} defaultValue={q} placeholder="반려견 검색 (이름, 동물번호, 진단, 보호자, 메모)" style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: 15, background: 'transparent', color: '#1B2433' }} />
           </label>
         </form>
-        <a className="lk hv-orange" href={link('/upload')} style={{ height: 44, padding: '0 18px', borderRadius: 12, background: '#D2601A', color: '#fff', display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 700, flex: 'none' }}><svg width="18" height="18" viewBox="0 0 24 24"><use href="#w-up"></use></svg>새 측정</a>
-        <a className="lk hv-border" href={link('/my')} style={{ height: 44, padding: '0 14px 0 6px', borderRadius: 22, border: '1px solid #E2DCD3', background: nav === 'my' ? '#FCEEE3' : '#fff', display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}><span style={{ width: 30, height: 30, borderRadius: 15, background: '#FCEEE3', color: '#A8481A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800 }}>{acct.name.slice(0, 1)}</span><span className="acct-kind" style={{ fontSize: 13, fontWeight: 600, color: '#5B6472', whiteSpace: 'nowrap' }}>기관</span><span className="acct-name" style={{ fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>{acct.name}</span></a>
+        <a className="lk hv-orange" href={link('/upload')} style={{ height: 44, padding: '0 18px', borderRadius: 12, background: '#3AA0CD', color: '#fff', display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 700, flex: 'none' }}><svg width="18" height="18" viewBox="0 0 24 24"><use href="#w-up"></use></svg>새 측정</a>
+        <a className="lk hv-border" href={link('/my')} style={{ height: 44, padding: '0 14px 0 6px', borderRadius: 22, border: '1px solid #D5DBE0', background: nav === 'my' ? '#E6F4FA' : '#fff', display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}><span style={{ width: 30, height: 30, borderRadius: 15, background: '#E6F4FA', color: '#24789F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 800 }}>{acct.name.slice(0, 1)}</span><span className="acct-kind" style={{ fontSize: 13, fontWeight: 600, color: '#5B6472', whiteSpace: 'nowrap' }}>기관</span><span className="acct-name" style={{ fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap' }}>{acct.name}</span></a>
       </div>
     </header>
   )

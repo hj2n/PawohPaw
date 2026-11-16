@@ -12,7 +12,7 @@ import AuthBar, { usePublicPage } from './parts/AuthBar'
 import { link } from '../config'
 import { LEGAL_PATH, TERM_LINKS } from '../legal/content'
 
-const INP = 'height:52px;border-radius:12px;border:1px solid #ECE8E2;background:#fff;padding:0 16px;font-size:15px;color:#1B2433;outline:none'
+const INP = 'height:52px;border-radius:12px;border:1px solid #E4E8EA;background:#fff;padding:0 16px;font-size:15px;color:#1B2433;outline:none'
 const TERMS = ['[필수] 서비스 이용약관', '[필수] 개인정보 수집 및 이용', '[필수] 측정 기기 연동 및 위치정보 이용', '[선택] 마케팅 정보 수신']
 
 interface Verified {
@@ -67,12 +67,12 @@ export default function Signup() {
     setMsg({ text: '코드가 확인됐습니다. 기관은 코드로 정해져서 따로 입력하지 않습니다.', color: '#2E8B57' })
   }
   const allOn = terms.every(Boolean)
-  const check = (on: boolean) => (on ? '#D2601A' : '#C9C4BC')
+  const check = (on: boolean) => (on ? '#3AA0CD' : '#BEC3C7')
 
   return (
     <Base me={me} toast={toast} topbar={<AuthBar />}>
       <main style={css('max-width:560px;margin:24px auto 96px;padding:0 24px')}>
-        <PostForm action="/signup" id="soForm" style={css('background:#fff;border:1px solid #ECE8E2;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;gap:18px')}
+        <PostForm action="/signup" id="soForm" style={css('background:#fff;border:1px solid #E4E8EA;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;gap:18px')}
           onBefore={() => {
             if (!verified) {
               window.ppToast('디바이스 코드를 먼저 확인해 주세요')
@@ -93,13 +93,13 @@ export default function Signup() {
           {msg ? (
             <span id="soCodeMsg" style={css(`font-size:13px;color:${msg.color};margin-top:-10px`)}>{msg.text}</span>
           ) : (
-            <span id="soCodeMsg" style={css('font-size:13px;color:#5B6472;margin-top:-10px')}>{MOCK ? <> 시연용 코드: <b style={css('cursor:pointer;color:#D2601A')} id="soDemo"
+            <span id="soCodeMsg" style={css('font-size:13px;color:#5B6472;margin-top:-10px')}>{MOCK ? <> 시연용 코드: <b style={css('cursor:pointer;color:#3AA0CD')} id="soDemo"
               onClick={() => {
                 if (codeRef.current) codeRef.current.value = demo_code
                 reset()
               }}>{demo_code}</b></> : null}</span>
           )}
-          <div id="soInst" style={css(`display:${verified ? 'flex' : 'none'};height:56px;border-radius:12px;background:#F2EEE8;align-items:center;gap:12px;padding:0 18px`)}><svg width="20" height="20" viewBox="0 0 24 24" style={css('color:#2E8B57')}><use href="#w-check"></use></svg><span style={css('font-size:13px;color:#5B6472')}>기관</span><b id="soInstName" style={css('font-size:15px')}>{inst ? inst.institution.name : ''}</b><span id="soLeft" style={css('margin-left:auto;font-size:13px;color:#5B6472')}>{inst && typeof inst.remaining_accounts === 'number' ? `남은 계정 ${inst.remaining_accounts}개` : ''}</span></div>
+          <div id="soInst" style={css(`display:${verified ? 'flex' : 'none'};height:56px;border-radius:12px;background:#EAEEF0;align-items:center;gap:12px;padding:0 18px`)}><svg width="20" height="20" viewBox="0 0 24 24" style={css('color:#2E8B57')}><use href="#w-check"></use></svg><span style={css('font-size:13px;color:#5B6472')}>기관</span><b id="soInstName" style={css('font-size:15px')}>{inst ? inst.institution.name : ''}</b><span id="soLeft" style={css('margin-left:auto;font-size:13px;color:#5B6472')}>{inst && typeof inst.remaining_accounts === 'number' ? `남은 계정 ${inst.remaining_accounts}개` : ''}</span></div>
 
           <fieldset id="soRest" disabled={!verified} style={css(`border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:18px;opacity:${verified ? '1' : '.45'}`)}>
             <b style={css('font-size:15px;margin-top:10px')}>2. 내 계정</b>
@@ -110,7 +110,7 @@ export default function Signup() {
             <label style={css('display:flex;flex-direction:column;gap:8px')}><span style={css('font-size:14px;font-weight:600')}>비밀번호 확인</span><input className="inp so" type="password" name="pw2" autoComplete="new-password" placeholder="한 번 더 입력" onInput={paint} style={css(INP)} /><span id="pwHint" style={css(`font-size:13px;color:#C2412D;display:${v('pw2') && v('pw') !== v('pw2') ? 'block' : 'none'}`)}>비밀번호가 다릅니다</span></label>
             <div style={css('display:flex;flex-direction:column;gap:4px;margin-top:4px')}>
               <b style={css('font-size:15px;margin-bottom:8px')}>약관 동의</b>
-              <div id="allTerms" onClick={() => setTerms(terms.map(() => !allOn))} style={css('height:56px;border-radius:12px;background:#F2EEE8;display:flex;align-items:center;gap:14px;padding:0 18px;cursor:pointer')}><svg width="20" height="20" viewBox="0 0 24 24" style={css(`color:${check(allOn)}`)}><use href="#w-check"></use></svg><span style={css('font-size:15px;font-weight:600')}>모두 동의합니다.</span></div>
+              <div id="allTerms" onClick={() => setTerms(terms.map(() => !allOn))} style={css('height:56px;border-radius:12px;background:#EAEEF0;display:flex;align-items:center;gap:14px;padding:0 18px;cursor:pointer')}><svg width="20" height="20" viewBox="0 0 24 24" style={css(`color:${check(allOn)}`)}><use href="#w-check"></use></svg><span style={css('font-size:15px;font-weight:600')}>모두 동의합니다.</span></div>
               {TERMS.map((label, i) => (
                 <div key={i} className="term"
                   onClick={(e) => {
@@ -121,7 +121,7 @@ export default function Signup() {
               ))}
             </div>
           </fieldset>
-          <button className="bt" type="submit" id="soBtn" style={css(`height:56px;border-radius:14px;background:${ok() ? '#D2601A' : '#C3C8CF'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-top:6px`)}>회원가입</button>
+          <button className="bt" type="submit" id="soBtn" style={css(`height:56px;border-radius:14px;background:${ok() ? '#3AA0CD' : '#C3C8CF'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-top:6px`)}>회원가입</button>
           <a className="lk tap" href={link('/login')} style={css('align-self:center;font-size:14px;color:#5B6472')}>이미 계정이 있습니다. <b style={css('color:#1B2433')}>로그인</b></a>
         </PostForm>
       </main>

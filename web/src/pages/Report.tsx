@@ -66,15 +66,15 @@ function LegCard({ bm, kind, code, align }: { bm: BM; kind: string; code: string
 function FirstSummary({ bm, rd }: { bm: BM; rd: { pm?: unknown; pu?: unknown; part?: unknown } }) {
   const prev = bm.trend.length > 1 ? bm.trend[bm.trend.length - 2] : null
   return (
-    <div style={css('display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:14px;padding:16px 20px;border-radius:14px;border:1.5px solid #E9D3C2;background:#FFF9F4;font-size:15px;line-height:1.5')}>
-      <b style={css('color:#A8481A')}>주요 결과</b><span>{owner_guide(bm).summary}</span>
-      <b style={css('color:#A8481A')}>측정 품질</b><span>걸은 횟수 {String(rd.pm)}번 중 {String(rd.pu)}번을 분석에 썼어요{rd.part ? '. 일부만 써서 덜 정확할 수 있어요' : ''}</span>
-      <b style={css('color:#A8481A')}>이전 대비</b><span>{prev ? `직전 회차(${bm.prev_label || prev.t})보다 좌우 대칭 점수 ${bm.sym > prev.v ? '+' : ''}${bm.sym - prev.v}점` : '첫 측정이라 비교할 회차가 없어요'}</span>
+    <div style={css('display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:14px;padding:16px 20px;border-radius:14px;border:1.5px solid #C8D8E3;background:#F7F8F9;font-size:15px;line-height:1.5')}>
+      <b style={css('color:#24789F')}>주요 결과</b><span>{owner_guide(bm).summary}</span>
+      <b style={css('color:#24789F')}>측정 품질</b><span>걸은 횟수 {String(rd.pm)}번 중 {String(rd.pu)}번을 분석에 썼어요{rd.part ? '. 일부만 써서 덜 정확할 수 있어요' : ''}</span>
+      <b style={css('color:#24789F')}>이전 대비</b><span>{prev ? `직전 회차(${bm.prev_label || prev.t})보다 좌우 대칭 점수 ${bm.sym > prev.v ? '+' : ''}${bm.sym - prev.v}점` : '첫 측정이라 비교할 회차가 없어요'}</span>
     </div>
   )
 }
 
-const BTN = 'height:44px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #E2DCD3;display:flex;align-items:center;font-size:15px;font-weight:700'
+const BTN = 'height:44px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #D5DBE0;display:flex;align-items:center;font-size:15px;font-weight:700'
 
 export default function Report() {
   const { rid = '' } = useParams()
@@ -127,19 +127,19 @@ export default function Report() {
             ) : null}
           </div>
           {rd.fail || !bm ? (
-            <div style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px')}>
+            <div style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px')}>
               <div style={css('display:flex;align-items:center;gap:10px')}><b style={css('font-size:18px')}>{rd.name}, {rd.when}</b><span style={css(`padding:4px 10px;border-radius:8px;background:${rd.bg};color:${rd.c};font-size:13px;font-weight:700`)}>{rd.st}</span></div>
               <b style={css('font-size:18px')}>분석하지 못했습니다</b>
               <span style={css('font-size:15px;line-height:1.6;color:#5B6472')}>{r.fail_msg || '쓸 수 있는 통과가 없었습니다. 반려견이 뛰지 않고, 멈추거나 앉지 않고, 일직선으로 걷도록 다시 찍어 주세요.'}</span>
               {excludeSummary(r.ex) ? (
-                <div style={css('display:flex;flex-wrap:wrap;gap:6px')}>{excludeSummary(r.ex)!.reasons.map((x, i) => <span key={i} style={css('min-height:28px;padding:4px 10px;border-radius:8px;background:#F2EEE8;color:#3A4250;font-size:13px;font-weight:600;display:flex;align-items:center;font-variant-numeric:tabular-nums')}>{x.msg} ({x.n}번)</span>)}</div>
+                <div style={css('display:flex;flex-wrap:wrap;gap:6px')}>{excludeSummary(r.ex)!.reasons.map((x, i) => <span key={i} style={css('min-height:28px;padding:4px 10px;border-radius:8px;background:#EAEEF0;color:#3A4250;font-size:13px;font-weight:600;display:flex;align-items:center;font-variant-numeric:tabular-nums')}>{x.msg} ({x.n}번)</span>)}</div>
               ) : null}
-              <a className="lk hv-orange" href={link(`/upload?dog=${rd.dog}`)} style={css('align-self:flex-start;height:46px;padding:0 20px;border-radius:12px;background:#D2601A;color:#fff;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700')}><svg width="18" height="18" viewBox="0 0 24 24"><use href="#w-up"></use></svg>다시 올리기</a>
+              <a className="lk hv-orange" href={link(`/upload?dog=${rd.dog}`)} style={css('align-self:flex-start;height:46px;padding:0 20px;border-radius:12px;background:#3AA0CD;color:#fff;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700')}><svg width="18" height="18" viewBox="0 0 24 24"><use href="#w-up"></use></svg>다시 올리기</a>
             </div>
           ) : (
             <>
               <div className="no-print" style={css('display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap')}>
-                <div style={css('display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#EEE8DF;width:320px;max-width:100%')}>
+                <div style={css('display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#E1E7EC;width:320px;max-width:100%')}>
                   {segs.map((g) => <a key={g.key} className="lk" href={link(`?type=${g.key}`)} onClick={rel(`?type=${g.key}`)} style={css(`height:44px;border-radius:9px;background:${g.bg};color:${g.c};box-shadow:${g.sh};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;transition:background .2s`)}>{g.label}</a>)}
                 </div>
                 <span style={css('display:flex;align-items:center;gap:6px;font-size:14px;color:#5B6472;font-variant-numeric:tabular-nums')}><span style={css('width:7px;height:7px;border-radius:4px;background:#2E8B57')}></span>{status}</span>
@@ -192,13 +192,13 @@ export function ReportPaper({ acct, r, rd, rp, bm, kind, fromServer, onReady }: 
   return (
     <div className="print-paper" style={css('background:#fff;border-radius:6px;box-shadow:0 18px 50px rgba(27,36,51,.1);padding:48px 52px;display:flex;flex-direction:column;gap:22px;min-height:960px')}>
       <div style={css('display:flex;align-items:center;justify-content:space-between')}><div style={css('display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800')}><img src={staticUrl('assets/logo.png')} alt="" style={css('width:28px;height:28px;object-fit:contain')} />Paw oh Paw</div><span style={css('font-size:13px;color:#5B6472')}>{kind === 'v' ? '보행 분석 보고서 (수의사용)' : '보행 분석 보고서 (보호자용)'}</span></div>
-      <div style={css('height:3px;background:#D2601A;width:56px')}></div>
+      <div style={css('height:3px;background:#3AA0CD;width:56px')}></div>
       <div><div style={css('font-size:28px;font-weight:800;letter-spacing:-0.9px')}>{rp.title}</div><div style={css('font-size:14px;color:#5B6472;margin-top:6px')}>{rp.when}</div></div>
 
       {kind === 'g' ? <FirstSummary bm={bm} rd={rd} /> : null}
 
       {/* 한눈에: 좌우 대칭 점수 */}
-      <div style={css('display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px 22px;border-radius:14px;background:#FAF7F2')}>
+      <div style={css('display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px 22px;border-radius:14px;background:#F3F6F9')}>
         <div style={css('display:flex;flex-direction:column;gap:2px')}>
           <span style={css('font-size:14px;font-weight:700;color:#5B6472')}>좌우 대칭 점수</span>
           <b style={css(`font-size:44px;letter-spacing:-1px;line-height:1.1;color:${bm.sym_level[3]}`)}>{bm.sym}<span style={css('font-size:18px')}>점</span></b>
@@ -238,7 +238,7 @@ export function ReportPaper({ acct, r, rd, rp, bm, kind, fromServer, onReady }: 
         {([['front', '앞다리'], ['hind', '뒷다리']] as const).map(([part, label]) => {
           const p = bm.legs[part]
           return (
-            <div key={part} style={css('padding:16px 18px;border-radius:12px;border:1px solid #ECE8E2;display:flex;flex-direction:column;gap:6px')}>
+            <div key={part} style={css('padding:16px 18px;border-radius:12px;border:1px solid #E4E8EA;display:flex;flex-direction:column;gap:6px')}>
               <span style={css('display:flex;justify-content:space-between;font-size:14px;font-weight:700')}><span>{label}</span><span style={css(`color:${p.c}`)}>{p.level}</span></span>
               <span style={css(`font-size:15px;line-height:1.55;font-weight:600`)}>{p.say}</span>
               {kind === 'v' ? <span style={css('font-size:13px;color:#5B6472')}>가장 큰 차이: {p.metric} {p.diff}, 대칭 지수 차이 {pystr(p.si)}%</span>
@@ -251,7 +251,7 @@ export function ReportPaper({ acct, r, rd, rp, bm, kind, fromServer, onReady }: 
       {/* 측정 품질: 쓴 통과·뺀 통과와 이유를 숨김없이 (REQ-GD-005, PR-F08-05). 보호자용은 바로 위 안내 상자에서 둘째 쪽, 수의사용은 첫 쪽 끝(11-05) */}
       {kind === 'g' ? <OwnerAdvice og={owner_guide(bm)} /> : null}
 
-      <div style={css('display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 18px;border-radius:12px;background:#FAF7F2;font-size:14px')}>
+      <div style={css('display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 18px;border-radius:12px;background:#F3F6F9;font-size:14px')}>
         <b>측정 품질</b>
         <span>걸은 횟수 {rd.pm}번 중 <b>{rd.pu}번</b> 사용</span>
         {rd.part ? <span style={css('color:#9A6A12;font-weight:700')}>일부만 사용해서 결과가 덜 정확할 수 있습니다</span> : null}
@@ -267,9 +267,9 @@ export function ReportPaper({ acct, r, rd, rp, bm, kind, fromServer, onReady }: 
             <b style={css('font-size:15px')}>지금까지 좌우 대칭 점수</b>
             <span style={css('font-size:12px;color:#5B6472')}>점 하나가 그날 측정한 대칭 점수예요. 위로 갈수록 양쪽 다리를 고르게 썼어요</span>
             <svg className="rep-trend" viewBox="0 0 360 100" style={css('width:100%;max-width:560px')}>
-              <polyline points={bm.trend_line} fill="none" stroke="#D2601A" strokeWidth="2.5" strokeLinejoin="round"></polyline>
+              <polyline points={bm.trend_line} fill="none" stroke="#3AA0CD" strokeWidth="2.5" strokeLinejoin="round"></polyline>
               {bm.trend.map((p, i) => (
-                <Fragment key={i}><circle cx={p.x} cy={p.y} r={p.cur ? 5 : 3.5} fill={p.cur ? '#D2601A' : '#fff'} stroke="#D2601A" strokeWidth="2"></circle><text x={p.x} y={p.y - 9} textAnchor="middle" fontSize="12" fill="#3A4250" fontWeight={p.cur ? 700 : 400}>{p.v}</text><text x={p.x} y="97" textAnchor="middle" fontSize="12" fill="#5B6472">{p.t}</text></Fragment>
+                <Fragment key={i}><circle cx={p.x} cy={p.y} r={p.cur ? 5 : 3.5} fill={p.cur ? '#3AA0CD' : '#fff'} stroke="#3AA0CD" strokeWidth="2"></circle><text x={p.x} y={p.y - 9} textAnchor="middle" fontSize="12" fill="#3A4250" fontWeight={p.cur ? 700 : 400}>{p.v}</text><text x={p.x} y="97" textAnchor="middle" fontSize="12" fill="#5B6472">{p.t}</text></Fragment>
               ))}
             </svg>
           </div>
@@ -297,12 +297,12 @@ export function KneeChart({ kc }: { kc: KC }) {
     <div>
       <b style={css('font-size:15px')}>뒷무릎 각도/보행 주기</b>
       <svg viewBox="0 0 320 150" style={css('width:100%;max-width:520px;display:block;margin-top:8px;font-family:inherit')}>
-        <g stroke="#ECE8E2" strokeDasharray="3 4">{kc.y.map((t: Tick, i: number) => <line key={i} x1={kc.x0} y1={t.y} x2={kc.x1} y2={t.y}></line>)}</g>
+        <g stroke="#E4E8EA" strokeDasharray="3 4">{kc.y.map((t: Tick, i: number) => <line key={i} x1={kc.x0} y1={t.y} x2={kc.x1} y2={t.y}></line>)}</g>
         <g fontSize="12" fill="#5B6472">{kc.y.map((t: Tick, i: number) => <text key={i} x={kc.x0 - 5} y={t.y + 3} textAnchor="end">{t.t}</text>)}
           {kc.x.map((t: Tick, i: number) => <text key={'x' + i} x={t.x} y="133" textAnchor="middle">{t.t}</text>)}
           <text x={(kc.x0 + kc.x1) / 2} y="146" textAnchor="middle">한 걸음 (뒷발 착지 → 다음 착지, %)</text>
           <text x="10" y="66" textAnchor="middle" transform="rotate(-90 10 66)">무릎 각도</text></g>
-        <polygon points={kc.ref_band} fill="#E9E6E1" opacity=".75"></polygon>
+        <polygon points={kc.ref_band} fill="#E2E5E8" opacity=".75"></polygon>
         <polyline points={kc.ref_mean} fill="none" stroke="#A0A7B2" strokeWidth="1.3" strokeDasharray="2 3"></polyline>
         <polyline points={kc.L} fill="none" stroke="#3B6FE0" strokeWidth="2"></polyline>
         <polyline points={kc.R} fill="none" stroke="#E5604D" strokeWidth="2" strokeDasharray="5 4"></polyline>
@@ -310,7 +310,7 @@ export function KneeChart({ kc }: { kc: KC }) {
       <div style={css('display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#5B6472;margin-top:4px')}>
         <span><span style={css('display:inline-block;width:16px;border-top:2px solid #3B6FE0;vertical-align:middle;margin-right:5px')}></span>왼쪽</span>
         <span><span style={css('display:inline-block;width:16px;border-top:2px dashed #E5604D;vertical-align:middle;margin-right:5px')}></span>오른쪽</span>
-        <span><span style={css('display:inline-block;width:16px;height:9px;background:#E9E6E1;vertical-align:middle;margin-right:5px')}></span>정상 참고 범위</span>
+        <span><span style={css('display:inline-block;width:16px;height:9px;background:#E2E5E8;vertical-align:middle;margin-right:5px')}></span>정상 참고 범위</span>
       </div>
     </div>
   )

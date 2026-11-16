@@ -196,41 +196,41 @@ export default function Upload() {
           <input type="file" name="files" id="filesField" multiple hidden />
           <div style={css('flex:1 1 460px;min-width:0;max-width:1100px;display:flex;flex-direction:column;gap:22px')}>
             <div style={css('display:flex;flex-direction:column;gap:10px')}><b style={css('font-size:15px')}>1. 반려견 선택</b>
-              <input id="dogFilter" placeholder="이름, 동물번호로 찾기" autoComplete="off" onInput={(e) => setFilt(e.currentTarget.value.trim())} style={css('height:44px;max-width:420px;border-radius:12px;border:1px solid #E2DCD3;background:#fff;padding:0 14px;font-size:15px;outline:none')} />
-              <div style={css('max-height:264px;overflow-y:auto;border:1px solid #ECE8E2;border-radius:14px;background:#fff')}>
+              <input id="dogFilter" placeholder="이름, 동물번호로 찾기" autoComplete="off" onInput={(e) => setFilt(e.currentTarget.value.trim())} style={css('height:44px;max-width:420px;border-radius:12px;border:1px solid #D5DBE0;background:#fff;padding:0 14px;font-size:15px;outline:none')} />
+              <div style={css('max-height:264px;overflow-y:auto;border:1px solid #E4E8EA;border-radius:14px;background:#fff')}>
                 {dogs.map((d, i) => (
                   // 환자가 많아서 이름·동물번호로 걸러 본다
                   <div key={d.id} className="up-dog hv-row" data-id={d.id} data-kg={d.kg} data-name={d.name} data-key={`${d.name} ${d.no}`} onClick={() => pickDog(d.id)}
-                    style={css(`display:${!filt || `${d.name} ${d.no}`.indexOf(filt) >= 0 ? 'flex' : 'none'};align-items:center;gap:12px;padding:9px 14px;border-top:${i ? '1px solid #F2EFEA' : 'none'};cursor:pointer`)}>
+                    style={css(`display:${!filt || `${d.name} ${d.no}`.indexOf(filt) >= 0 ? 'flex' : 'none'};align-items:center;gap:12px;padding:9px 14px;border-top:${i ? '1px solid #EBEEF1' : 'none'};cursor:pointer`)}>
                     <div className="av" style={css(`width:34px;height:34px;flex:none;border-radius:50%;background:${d.av};color:${d.avc};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;box-shadow:${d.ring}`)}>{d.init}</div>
                     <span className="nm" style={css(`font-size:15px;color:${d.nc};font-weight:${d.nw}`)}>{d.name}</span>
                     <span style={css('font-size:13px;color:#5B6472')}>{[d.no, d.breed].filter(Boolean).join(', ')}{d.kg ? `, ${d.kg}kg` : ''}</span>
                   </div>
                 ))}
               </div>
-              <span data-pet="new" style={css('align-self:flex-start;font-size:15px;font-weight:700;color:#D2601A;cursor:pointer')}>+ 새 반려견 등록</span>
+              <span data-pet="new" style={css('align-self:flex-start;font-size:15px;font-weight:700;color:#3AA0CD;cursor:pointer')}>+ 새 반려견 등록</span>
             </div>
-            <label style={css('display:flex;flex-direction:column;gap:8px;max-width:320px')}><span style={css('font-size:15px;font-weight:700')}>2. 오늘 체중 <span style={css('color:#5B6472;font-weight:500;font-size:14px')}>선택</span></span><div style={css('position:relative;display:flex')}><input className="inp" name="weight" id="sessW" readOnly={!!phoneSid} title={phoneSid ? '폰 촬영 회차를 연 뒤에는 체중을 바꿀 수 없습니다' : undefined} placeholder={sel.kg ? '등록 체중 ' + sel.kg : '예) 28.1'} inputMode="decimal" style={css('flex:1;min-width:0;height:52px;border-radius:12px;border:1px solid #ECE8E2;background:#fff;padding:0 44px 0 16px;font-size:15px;color:#1B2433;outline:none')} /><span style={css('position:absolute;right:16px;top:0;bottom:0;display:flex;align-items:center;font-size:15px;color:#5B6472;pointer-events:none')}>kg</span></div></label>
+            <label style={css('display:flex;flex-direction:column;gap:8px;max-width:320px')}><span style={css('font-size:15px;font-weight:700')}>2. 오늘 체중 <span style={css('color:#5B6472;font-weight:500;font-size:14px')}>선택</span></span><div style={css('position:relative;display:flex')}><input className="inp" name="weight" id="sessW" readOnly={!!phoneSid} title={phoneSid ? '폰 촬영 회차를 연 뒤에는 체중을 바꿀 수 없습니다' : undefined} placeholder={sel.kg ? '등록 체중 ' + sel.kg : '예) 28.1'} inputMode="decimal" style={css('flex:1;min-width:0;height:52px;border-radius:12px;border:1px solid #E4E8EA;background:#fff;padding:0 44px 0 16px;font-size:15px;color:#1B2433;outline:none')} /><span style={css('position:absolute;right:16px;top:0;bottom:0;display:flex;align-items:center;font-size:15px;color:#5B6472;pointer-events:none')}>kg</span></div></label>
             <div style={css('display:flex;flex-direction:column;gap:8px')}><span style={css('font-size:15px;font-weight:700')}>오늘 바이탈 <span style={css('color:#5B6472;font-weight:500;font-size:14px')}>선택</span></span>
               <div style={css('display:grid;grid-template-columns:repeat(4,minmax(0,140px));gap:10px')}>
                 {VITALS.map(([nm, label, ph]) => (
-                  <label key={nm} style={css('display:flex;flex-direction:column;gap:4px;min-width:0')}><span style={css('font-size:13px;color:#5B6472')}>{label}</span><input className="inp" name={nm} inputMode="decimal" placeholder={ph} style={css('height:48px;width:100%;border-radius:12px;border:1px solid #ECE8E2;background:#fff;padding:0 12px;font-size:15px;outline:none')} /></label>
+                  <label key={nm} style={css('display:flex;flex-direction:column;gap:4px;min-width:0')}><span style={css('font-size:13px;color:#5B6472')}>{label}</span><input className="inp" name={nm} inputMode="decimal" placeholder={ph} style={css('height:48px;width:100%;border-radius:12px;border:1px solid #E4E8EA;background:#fff;padding:0 12px;font-size:15px;outline:none')} /></label>
                 ))}
               </div>
             </div>
-            <label style={css('display:flex;flex-direction:column;gap:8px;max-width:320px')}><span style={css('font-size:15px;font-weight:700')}>측정한 사람</span><input className="inp author-inp" name="author" placeholder="예) 박민준 테크니션" style={css('height:48px;width:100%;border-radius:12px;border:1px solid #ECE8E2;background:#fff;padding:0 12px;font-size:15px;outline:none')} /></label>
+            <label style={css('display:flex;flex-direction:column;gap:8px;max-width:320px')}><span style={css('font-size:15px;font-weight:700')}>측정한 사람</span><input className="inp author-inp" name="author" placeholder="예) 박민준 테크니션" style={css('height:48px;width:100%;border-radius:12px;border:1px solid #E4E8EA;background:#fff;padding:0 12px;font-size:15px;outline:none')} /></label>
             <div style={css('display:flex;flex-direction:column;gap:12px')}>
-              <div style={css('display:flex;align-items:baseline;justify-content:space-between;gap:12px')}><b style={css('font-size:15px')}>3. 영상 올리기</b><span id="shotN" style={css('font-size:15px;font-weight:700;color:#B4501A;font-variant-numeric:tabular-nums')}>{n + ' / ' + max}</span></div>
+              <div style={css('display:flex;align-items:baseline;justify-content:space-between;gap:12px')}><b style={css('font-size:15px')}>3. 영상 올리기</b><span id="shotN" style={css('font-size:15px;font-weight:700;color:#2B86B0;font-variant-numeric:tabular-nums')}>{n + ' / ' + max}</span></div>
               {!MOCK ? (
                 <div style={css('display:flex;align-items:center;gap:10px;flex-wrap:wrap')}>
-                  <button type="button" className="bt hv-border" onClick={startPhone} style={css('height:44px;padding:0 16px;border-radius:12px;background:#fff;border:1px solid #E2DCD3;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700')}>📱 폰으로 촬영하기</button>
+                  <button type="button" className="bt hv-border" onClick={startPhone} style={css('height:44px;padding:0 16px;border-radius:12px;background:#fff;border:1px solid #D5DBE0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700')}>📱 폰으로 촬영하기</button>
                   {phoneSid ? <button type="button" className="hv-dark" onClick={cancelPhone} style={css('height:44px;padding:0 10px;background:none;border:0;font-size:14px;font-weight:600;color:#5B6472;text-decoration:underline;cursor:pointer')}>이 회차 취소</button> : null}
                   <span style={css('font-size:13px;color:#5B6472')}>{phoneSid ? (phoneN ? `폰에서 영상 ${phoneN}개가 올라왔습니다` : 'QR 을 찍어 폰에서 촬영해 주세요') : 'QR 을 폰으로 찍으면 폰 카메라로 바로 찍어 이 회차에 올릴 수 있습니다'}</span>
                 </div>
               ) : null}
               <div id="dropZone" className="drop" onClick={() => picker.current?.click()} {...dragProps('drop')}
-                style={css(`aspect-ratio:16 / 7;border-radius:18px;border:2px dashed ${over.drop ? '#D2601A' : '#D9D2C7'};background:${over.drop ? '#FFF6EE' : '#fff'};display:${n ? 'none' : 'flex'};flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;padding:24px`)}>
-                <div style={css('width:56px;height:56px;border-radius:16px;background:#FCEEE3;color:#D2601A;display:flex;align-items:center;justify-content:center')}><svg width="28" height="28" viewBox="0 0 24 24"><use href="#w-up"></use></svg></div>
+                style={css(`aspect-ratio:16 / 7;border-radius:18px;border:2px dashed ${over.drop ? '#3AA0CD' : '#CAD1D6'};background:${over.drop ? '#F3F6F8' : '#fff'};display:${n ? 'none' : 'flex'};flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;padding:24px`)}>
+                <div style={css('width:56px;height:56px;border-radius:16px;background:#E6F4FA;color:#3AA0CD;display:flex;align-items:center;justify-content:center')}><svg width="28" height="28" viewBox="0 0 24 24"><use href="#w-up"></use></svg></div>
                 <b style={css('font-size:18px')}>영상을 끌어다 놓거나 눌러서 선택하세요</b>
                 <span style={css('font-size:14px;color:#5B6472')}>MP4/MOV, 가로 영상, 4초씩 16개까지 차례대로</span>
               </div>
@@ -242,8 +242,8 @@ export default function Upload() {
                     <span id="clearFiles" onClick={() => { setFiles([]); setDemo(0) }} style={css('height:34px;padding:0 12px;border-radius:17px;background:rgba(255,255,255,.92);display:flex;align-items:center;font-size:13px;font-weight:700;cursor:pointer')}>모두 지우기</span>
                   </div>
                 </div>
-                <div className="drop" id="slotBox" {...dragProps('slot')} style={css(`background:${over.slot ? '#FFF6EE' : '#fff'};border:1px solid ${over.slot ? '#D2601A' : '#ECE8E2'};border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px`)}>
-                  <div style={css('height:6px;border-radius:3px;background:#FCEEE3')}><div id="shotBar" style={css(`width:${Math.round((n / max) * 100)}%;height:100%;border-radius:3px;background:#D2601A;transition:width .3s`)}></div></div>
+                <div className="drop" id="slotBox" {...dragProps('slot')} style={css(`background:${over.slot ? '#F3F6F8' : '#fff'};border:1px solid ${over.slot ? '#3AA0CD' : '#E4E8EA'};border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px`)}>
+                  <div style={css('height:6px;border-radius:3px;background:#E6F4FA')}><div id="shotBar" style={css(`width:${Math.round((n / max) * 100)}%;height:100%;border-radius:3px;background:#3AA0CD;transition:width .3s`)}></div></div>
                   <div id="slots" style={css('display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px')}>
                     {/* 칸 16개 */}
                     {Array.from({ length: max }, (_, i) => {
@@ -257,14 +257,14 @@ export default function Upload() {
                       return (
                         <div key={i} title={done && file ? file.name : ps ? (failed ? `분석 실패: ${ps.fail_reason?.message ?? ''}` : '폰에서 올린 영상') : undefined} onClick={next ? () => picker.current?.click() : undefined}
                           style={css('aspect-ratio:16 / 10;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;' +
-                            'background:' + (failed ? '#7A2E22' : done ? '#141B22' : next ? '#FCEEE3' : '#F4F1EC') + ';border:1.5px ' + (next ? 'dashed' : 'solid') + ' ' + (done ? '#141B22' : next ? '#D2601A' : '#ECE8E2') + ';cursor:' + (next ? 'pointer' : 'default'))}>
+                            'background:' + (failed ? '#7A2E22' : done ? '#141B22' : next ? '#E6F4FA' : '#EDF0F3') + ';border:1.5px ' + (next ? 'dashed' : 'solid') + ' ' + (done ? '#141B22' : next ? '#3AA0CD' : '#E4E8EA') + ';cursor:' + (next ? 'pointer' : 'default'))}>
                           {file && thumbs.get(file) ? <img src={thumbs.get(file)} alt="" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} /> : null}
                           {ps && phoneVideos[ps.id] ? <video src={`${phoneVideos[ps.id]}#t=0.1`} muted playsInline preload="metadata" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} /> : null}
                           {fromPhone ? <span style={css('font-size:12px;font-weight:700;color:rgba(255,255,255,.85)')}>{failed ? '분석 실패' : busy ? '분석 중' : phoneCreated ? '폰' : '올린 영상'}</span> : null}
                           {ps && failed ? <button type="button" title="다시 분석" onClick={() => void shotAction('retry', ps.id, reloadPhone)} style={css('position:absolute;left:6px;bottom:5px;height:22px;padding:0 8px;border-radius:11px;border:0;background:rgba(255,255,255,.92);font-size:12px;font-weight:700;cursor:pointer')}>다시 분석</button> : null}
                           {ps && !busy ? <button type="button" title="이 영상 지우기" aria-label="이 영상 지우기" onClick={() => { if (window.confirm(`${i + 1}번 영상을 지우시겠습니까? 지운 영상은 되돌릴 수 없습니다.`)) void shotAction('delete', ps.id, reloadPhone) }} style={css('position:absolute;right:5px;top:4px;width:22px;height:22px;border-radius:11px;border:0;background:rgba(255,255,255,.85);color:#1B2433;font-size:13px;line-height:1;cursor:pointer')}>×</button> : null}
-                          {next ? <span style={css('font-size:22px;font-weight:500;color:#D2601A;line-height:1')}>+</span> : null}
-                          <span style={css('position:absolute;left:7px;top:4px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:' + (done ? '0 1px 3px rgba(0,0,0,.6)' : 'none') + ';color:' + (done ? 'rgba(255,255,255,.85)' : next ? '#B4501A' : '#A0A7B2'))}>{i + 1}</span>
+                          {next ? <span style={css('font-size:22px;font-weight:500;color:#3AA0CD;line-height:1')}>+</span> : null}
+                          <span style={css('position:absolute;left:7px;top:4px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:' + (done ? '0 1px 3px rgba(0,0,0,.6)' : 'none') + ';color:' + (done ? 'rgba(255,255,255,.85)' : next ? '#2B86B0' : '#A0A7B2'))}>{i + 1}</span>
                         </div>
                       )
                     })}
@@ -274,7 +274,7 @@ export default function Upload() {
               </div>
             </div>
             <div data-open="guideModal" className="hv-dark" style={css('align-self:flex-start;display:flex;align-items:center;gap:8px;margin-top:-6px;cursor:pointer;color:#5B6472;font-size:15px;font-weight:600')}><span style={css('width:20px;height:20px;border-radius:50%;border:1.6px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:Georgia,serif;font-style:italic;flex:none')}>i</span>영상 촬영은 어떻게 하나요?</div>
-            <button className="bt" type="submit" id="startBtn" style={css(`align-self:flex-end;width:240px;height:58px;border-radius:14px;background:${n ? '#D2601A' : '#C3C8CF'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700`)}>분석 시작</button>
+            <button className="bt" type="submit" id="startBtn" style={css(`align-self:flex-end;width:240px;height:58px;border-radius:14px;background:${n ? '#3AA0CD' : '#C3C8CF'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700`)}>분석 시작</button>
           </div>
         </PostForm>
         {showQr && phoneSid ? <PhoneCaptureModal sid={phoneSid} shots={phoneN} onClose={() => setShowQr(false)} /> : null}

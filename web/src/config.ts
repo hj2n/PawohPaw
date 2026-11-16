@@ -34,8 +34,8 @@ export const SITE: Record<string, string> = { ...LIMB, SP: '척추' } // 수술�
 
 export const STAGE: Record<string, [string, string, string]> = {
   pre: ['수술 전', '#EEF1F6', '#4A5A78'],
-  rehab: ['재활 중', '#FCEEE3', '#A8481A'],
-  done: ['종결', '#F0EEEA', '#5B6472'],
+  rehab: ['재활 중', '#E6F4FA', '#24789F'],
+  done: ['종결', '#EBEDEF', '#5B6472'],
 }
 export const STAGE_NAMES: Record<string, string> = Object.fromEntries(Object.entries(STAGE).map(([k, v]) => [k, v[0]]))
 // 메모 = 환자에 붙는 짧은 특이사항. 진료 기록 = 방문 하나의 S·O·A·P
@@ -43,7 +43,7 @@ export const MEMO_CAT: Record<string, [string, string]> = {
   주의: ['#FBE0D9', '#C2412D'],
   보호자: ['#E7EEFB', '#3B5BA9'],
   예약: ['#E3F1E7', '#2E7A4F'],
-  기타: ['#F1ECE5', '#5B6472'],
+  기타: ['#E7ECEF', '#5B6472'],
 }
 export const NOTE_CAT = ['S', 'O', 'A', 'P', ...Object.keys(MEMO_CAT)]
 export const SOAP: Record<string, [string, string]> = {

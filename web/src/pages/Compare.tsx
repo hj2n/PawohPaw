@@ -78,14 +78,14 @@ export default function Compare() {
         <a className="lk tap" href={link(`/dogs/${d.id}`)} style={css('align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:#5B6472')}><svg width="16" height="16" viewBox="0 0 24 24"><use href="#w-back"></use></svg>{d.name} 차트</a>
         <div style={css('display:flex;flex-direction:column;gap:6px')}><h1 style={css('margin:0;font-size:28px;font-weight:800;letter-spacing:-0.8px')}>{cp.name} 경과 비교</h1></div>
         {!cp.has ? (
-          <div style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:40px 32px;font-size:15px;color:#5B6472')}>비교하려면 유효한 회차가 2개 이상 필요합니다.</div>
+          <div style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:40px 32px;font-size:15px;color:#5B6472')}>비교하려면 유효한 회차가 2개 이상 필요합니다.</div>
         ) : (
           <>
             <div style={css('display:flex;align-items:center;gap:16px;flex-wrap:wrap')}>
-              <div style={css('display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#EEE8DF;width:380px;max-width:100%')}>
+              <div style={css('display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#E1E7EC;width:380px;max-width:100%')}>
                 {segs.map((g) => <a key={g.key} className="lk" href={link(q(g.key, tk, focus))} onClick={rel(q(g.key, tk, focus))} style={css(`height:44px;border-radius:9px;background:${g.bg};color:${g.c};box-shadow:${g.sh};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;transition:background .2s`)}>{g.label}</a>)}
               </div>
-              <div style={css('flex:0 0 auto;max-width:100%;background:#fff;border:1px solid #ECE8E2;border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap')}>
+              <div style={css('flex:0 0 auto;max-width:100%;background:#fff;border:1px solid #E4E8EA;border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap')}>
                 <div><span style={css('font-size:13px;color:#5B6472;font-weight:600')}>{cp.baseLabel}</span><b style={css('display:block;font-size:15px;font-variant-numeric:tabular-nums')}>{cp.baseDate}</b></div>
                 <svg width="22" height="22" viewBox="0 0 24 24" style={css('color:#5B6472')}><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"></path></svg>
                 <div><span style={css('font-size:13px;color:#5B6472;font-weight:600')}>최근 회차</span><b style={css('display:block;font-size:15px;font-variant-numeric:tabular-nums')}>{cp.tDate}</b></div>
@@ -95,7 +95,7 @@ export default function Compare() {
               <b style={css('font-size:14px;color:#3A4250;margin-right:4px')}>관심 다리</b>
               {legs.map(([k, label]) => {
                 const on = focus === k
-                return <a key={label} className="lk" href={link(q(cmp, tk, k))} onClick={rel(q(cmp, tk, k))} aria-pressed={on} style={css(`min-height:44px;padding:0 16px;border-radius:22px;background:${on ? '#FCEEE3' : '#fff'};color:${on ? '#A8481A' : '#3A4250'};border:1px solid ${on ? '#E7A77A' : '#ECE8E2'};display:flex;align-items:center;font-size:14px;font-weight:${on ? 700 : 600}`)}>{label}{k && k === d.focus ? <span style={css('margin-left:6px;font-size:12px;font-weight:600;color:#5B6472')}>저장됨</span> : null}</a>
+                return <a key={label} className="lk" href={link(q(cmp, tk, k))} onClick={rel(q(cmp, tk, k))} aria-pressed={on} style={css(`min-height:44px;padding:0 16px;border-radius:22px;background:${on ? '#E6F4FA' : '#fff'};color:${on ? '#24789F' : '#3A4250'};border:1px solid ${on ? '#86C4E1' : '#E4E8EA'};display:flex;align-items:center;font-size:14px;font-weight:${on ? 700 : 600}`)}>{label}{k && k === d.focus ? <span style={css('margin-left:6px;font-size:12px;font-weight:600;color:#5B6472')}>저장됨</span> : null}</a>
               })}
               <span style={css('font-size:13px;color:#5B6472')}>고른 다리를 표 맨 위로 올려요. 보고서의 관심 다리는 반려견 정보에서 바꿉니다.</span>
             </div>
@@ -103,7 +103,7 @@ export default function Compare() {
               <div style={css('background:#FAF1DF;border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5;color:#7A5410;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap')}><span>{cp.modelMsg}</span></div>
             ) : null}
             <div style={css('display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;align-items:start')}>
-              <div style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:4px 22px')}>
+              <div style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:4px 22px')}>
                 {cp.rows.map((r, i) => (
                   <div key={i} style={css(`display:flex;align-items:center;gap:12px;padding:14px 0;border-top:${r.bt}`)}>
                     <div style={css('flex:1;min-width:0')}><div style={css('display:flex;align-items:center;gap:8px;flex-wrap:wrap')}><span style={css('font-size:15px;font-weight:600')}>{r.n}</span><span style={css(`font-size:13px;font-weight:700;color:${r.lc}`)}>{r.limb}</span></div><div style={css('font-size:14px;color:#5B6472;margin-top:3px;font-variant-numeric:tabular-nums')}>{r.vals}</div></div>
@@ -111,13 +111,13 @@ export default function Compare() {
                   </div>
                 ))}
               </div>
-              <div style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px')}>
+              <div style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px')}>
                 <div style={css('display:flex;justify-content:space-between;align-items:center')}><b style={css('font-size:15px')}>회차별 추이</b>{cp.two ? <div style={css('display:flex;gap:12px;font-size:13px;font-weight:600;color:#5B6472')}><span style={css('display:flex;align-items:center;gap:6px')}><span style={css('width:10px;height:10px;border-radius:3px;background:#3B6FE0')}></span>왼쪽</span><span style={css('display:flex;align-items:center;gap:6px')}><span style={css('width:10px;height:10px;border-radius:3px;background:#E5604D')}></span>오른쪽</span></div> : null}</div>
                 <div style={css('display:flex;gap:8px;flex-wrap:wrap')}>
-                  {trend.map((c) => <a key={c.key} className="lk" href={link(q(cmp, c.key, focus))} onClick={rel(q(cmp, c.key, focus))} style={css(`height:44px;padding:0 14px;border-radius:22px;background:${c.on ? '#1B2433' : '#fff'};color:${c.on ? '#fff' : '#3A4250'};border:1px solid ${c.on ? '#1B2433' : '#ECE8E2'};display:flex;align-items:center;font-size:14px;font-weight:600`)}>{c.label}</a>)}
+                  {trend.map((c) => <a key={c.key} className="lk" href={link(q(cmp, c.key, focus))} onClick={rel(q(cmp, c.key, focus))} style={css(`height:44px;padding:0 14px;border-radius:22px;background:${c.on ? '#1B2433' : '#fff'};color:${c.on ? '#fff' : '#3A4250'};border:1px solid ${c.on ? '#1B2433' : '#E4E8EA'};display:flex;align-items:center;font-size:14px;font-weight:600`)}>{c.label}</a>)}
                 </div>
                 <svg viewBox="0 0 320 150" style={css('width:100%;display:block')}>
-                  <g stroke="#ECE8E2" strokeDasharray="3 4"><line x1="20" y1="20" x2="300" y2="20"></line><line x1="20" y1="75" x2="300" y2="75"></line><line x1="20" y1="130" x2="300" y2="130"></line></g>
+                  <g stroke="#E4E8EA" strokeDasharray="3 4"><line x1="20" y1="20" x2="300" y2="20"></line><line x1="20" y1="75" x2="300" y2="75"></line><line x1="20" y1="130" x2="300" y2="130"></line></g>
                   <polyline points={cp.tl} fill="none" stroke="#3B6FE0" strokeWidth="2.2" strokeLinejoin="round"></polyline>
                   <polyline points={cp.tr} fill="none" stroke="#E5604D" strokeWidth="2.2" strokeDasharray="5 4" strokeLinejoin="round"></polyline>
                   {cp.dl.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r="3.6" fill="#fff" stroke={p.c} strokeWidth="2"></circle>)}
@@ -128,7 +128,7 @@ export default function Compare() {
             </div>
             {/* 기준 회차 대비일 때: 관절별 변화 막대 + 오차 범위 띠 + 작은 추이선(QA 2절) */}
             {cmp === 'base' && valid(acct, d.id)[0] ? (
-              <div style={css('background:#fff;border:1px solid #ECE8E2;border-radius:18px;padding:22px 24px')}>
+              <div style={css('background:#fff;border:1px solid #E4E8EA;border-radius:18px;padding:22px 24px')}>
                 <ChangeProfile acct={acct} r={valid(acct, d.id)[0]} gait={mainGait(valid(acct, d.id)[0])} fromServer={remoteDog} />
               </div>
             ) : null}

@@ -11,7 +11,7 @@ import { link } from '../config'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const INK = '#191F28', INK2 = '#4E5968', INK3 = '#6B7684', ORANGE = '#D2601A', PAPER = '#FAF9F6', CREAM = '#F0E4D8'
+const INK = '#191F28', INK2 = '#4E5968', INK3 = '#6B7684', ORANGE = '#3AA0CD', PAPER = '#F7F8F9', CREAM = '#DCE5EC'
 const T = {
   hero: `margin:0;font-size:clamp(42px,5vw,66px);line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:${INK};text-wrap:balance`,
   h2: `margin:0;font-size:clamp(30px,3.2vw,46px);line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:${INK};text-wrap:balance;word-break:keep-all`,
@@ -155,7 +155,7 @@ export default function About() {
         .fromTo(q('.kp-dot'), { attr: { r: 0 }, opacity: 0 }, { attr: { r: 7.5 }, opacity: 1, stagger: 0.06, duration: 0.3, ease: 'back.out(2)' }, '-=0.2')
         .fromTo(q('.kp-bone'), { opacity: 0 }, { opacity: 0.95, stagger: 0.05, duration: 0.25, ease: 'none' }, '-=0.6')
         .fromTo(q('#an-panel'), { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.4')
-      q('.an-step').forEach((el, i) => tl2.to(el, { backgroundColor: '#FFF1E6', color: '#B4501A', duration: 0.3 }, `>-0.3+=${i * 0.45}`))
+      q('.an-step').forEach((el, i) => tl2.to(el, { backgroundColor: '#EDF0F2', color: '#2B86B0', duration: 0.3 }, `>-0.3+=${i * 0.45}`))
       q('.an-pass').forEach((el, i) => tl2.fromTo(el, { scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: 'power2.out' }, `>-0.3+=${i * 0.12}`))
       q('.an-num').forEach((el, i) => {
         const o = { v: 0 }, target = Number((el as HTMLElement).dataset.v)
@@ -238,7 +238,7 @@ export default function About() {
         {/* 1. 도입: 영상이 화면을 채우고 글자가 그 위에 */}
         <section id="s-intro" style={sceneStyle('s-intro', 1, `background:${CREAM}`)}>
           <video ref={video} id="in-video" src={`${img}landing-walk.mp4`} autoPlay muted loop playsInline preload="auto" style={css('position:absolute;top:-120px;left:0;width:calc(100% + 200px);height:calc(100% + 120px);max-width:none;object-fit:cover;pointer-events:none')}></video>
-          <div style={css('position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,249,246,.55) 0%,rgba(250,249,246,.15) 45%,rgba(250,249,246,.6) 100%);pointer-events:none')}></div>
+          <div style={css('position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,248,249,.55) 0%,rgba(246,248,249,.15) 45%,rgba(246,248,249,.6) 100%);pointer-events:none')}></div>
           <div style={css('position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px;gap:24px')}>
             <h1 style={css(T.hero)}>
               <span className="in-line" style={css('display:block')}>걷는 영상 하나로</span>
@@ -249,7 +249,7 @@ export default function About() {
         </section>
 
         {/* 2. 체급: 크림 배경을 화면 가득, 세 마리가 바닥 선 위에 선다 */}
-        <section id="s-size" style={sceneStyle('s-size', 2, `background:linear-gradient(180deg,#F6EDE3 0%,${CREAM} 60%,#E6D8C8 100%)`)}>
+        <section id="s-size" style={sceneStyle('s-size', 2, `background:linear-gradient(180deg,#E6EEF3 0%,${CREAM} 60%,#CDD9E1 100%)`)}>
           <div style={css('position:absolute;left:0;right:0;bottom:10%;height:1px;background:rgba(25,31,40,.08)')}></div>
           <div id="sz-dim" style={css('position:absolute;inset:0;background:rgba(15,20,25,.6);opacity:0;pointer-events:none;z-index:1')}></div>
           <div style={css('position:absolute;left:32px;right:32px;bottom:10%;display:flex;align-items:flex-end;justify-content:center;gap:3vw')}>
@@ -266,7 +266,7 @@ export default function About() {
                     <line key={k} className="kp-bone" x1={P(a)[0] * 654} y1={P(a)[1] * 373} x2={P(b)[0] * 654} y2={P(b)[1] * 373} stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0" vectorEffect="non-scaling-stroke" />
                   ))}
                   {Object.entries(KP).map(([k, [x, y]]) => (
-                    <circle key={k} className="kp-dot" cx={x * 654} cy={y * 373} r="7.5" fill={k.includes('paw') ? '#4BD1FF' : JOINT.has(k) ? '#FFD23F' : '#FF8A5C'} stroke="#fff" strokeWidth="2" opacity="0" vectorEffect="non-scaling-stroke" />
+                    <circle key={k} className="kp-dot" cx={x * 654} cy={y * 373} r="7.5" fill={k.includes('paw') ? '#4BD1FF' : JOINT.has(k) ? '#FFD23F' : '#4FB0DC'} stroke="#fff" strokeWidth="2" opacity="0" vectorEffect="non-scaling-stroke" />
                   ))}
                 </svg>
               )}
@@ -279,12 +279,12 @@ export default function About() {
           </div>
           <div style={css('position:absolute;left:40px;right:40px;bottom:32px;display:flex;flex-direction:column;gap:10px;z-index:3')}>
             <div style={css('display:flex;gap:6px;align-items:flex-end;height:24px;max-width:720px')}>
-              {PASSES.map((p, i) => <div key={i} className="an-pass" style={css(`flex:1;height:${p === 'ok' ? '24px' : '12px'};border-radius:5px;transform-origin:bottom;transform:scaleY(0);background:${p === 'ok' ? 'rgba(255,154,92,.9)' : 'rgba(255,255,255,.25)'}`)}></div>)}
+              {PASSES.map((p, i) => <div key={i} className="an-pass" style={css(`flex:1;height:${p === 'ok' ? '24px' : '12px'};border-radius:5px;transform-origin:bottom;transform:scaleY(0);background:${p === 'ok' ? 'rgba(92,184,224,.9)' : 'rgba(255,255,255,.25)'}`)}></div>)}
             </div>
           </div>
           <div id="an-panel" style={css(`position:absolute;right:40px;top:calc(68px + 24px);width:min(300px,32%);background:rgba(255,255,255,.96);color:${INK};border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);opacity:0;z-index:3`)}>
             <div style={css('display:flex;gap:6px;flex-wrap:wrap')}>
-              {['영상 확인', '관절점 찾기', '걸음 나누기', '각도 계산'].map((n) => <span key={n} className="an-step" style={css('height:28px;padding:0 10px;border-radius:8px;background:#F1EDE6;color:#5B6472;display:flex;align-items:center;font-size:13px;font-weight:700')}>{n}</span>)}
+              {['영상 확인', '관절점 찾기', '걸음 나누기', '각도 계산'].map((n) => <span key={n} className="an-step" style={css('height:28px;padding:0 10px;border-radius:8px;background:#E8ECEF;color:#5B6472;display:flex;align-items:center;font-size:13px;font-weight:700')}>{n}</span>)}
             </div>
             <div style={css('display:grid;grid-template-columns:1fr 1fr;gap:12px 16px')}>
               {METRICS.map(([n, v, u]) => (
@@ -294,7 +294,7 @@ export default function About() {
                 </div>
               ))}
             </div>
-            <div id="an-done" style={css('font-size:13px;line-height:1.4;font-weight:600;color:#B4501A;opacity:0')}>분석 완료. 보고서를 만들고 있습니다</div>
+            <div id="an-done" style={css('font-size:13px;line-height:1.4;font-weight:600;color:#2B86B0;opacity:0')}>분석 완료. 보고서를 만들고 있습니다</div>
           </div>
           <div id="sz-head" style={css(HEAD_C)}>
             <h2 style={css(T.h2)}>소형견부터 대형견까지</h2>
@@ -308,23 +308,23 @@ export default function About() {
           </div>
           <div style={css(MEDIA_C + ';z-index:4')}>
             <div id="em-wrap" data-ratio="1.7778" style={css('position:relative;transform-origin:50% 50%')}>
-              <div id="em-shot" style={css('position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(25,31,40,.35);border:1px solid #ECE8E2;opacity:0')}>
+              <div id="em-shot" style={css('position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(25,31,40,.35);border:1px solid #E4E8EA;opacity:0')}>
                 <img src={`${img}about-home-169.jpg`} alt="환자 목록·바이탈·진료 기록이 있는 홈 화면" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} />
                 {/* 표를 한 줄씩 채우는 덮개(아래로 밀려 내려간다) */}
-                <div id="em-cover" style={css('position:absolute;left:0;right:0;top:29%;bottom:0;background:#FAF9F6')}></div>
+                <div id="em-cover" style={css('position:absolute;left:0;right:0;top:29%;bottom:0;background:#F7F8F9')}></div>
                 {/* 누른 줄 강조 */}
-                <div id="em-row" style={css('position:absolute;left:13.2%;width:73.6%;top:45.4%;height:5.6%;border-radius:8px;background:rgba(210,96,26,.1);border:1.5px solid rgba(210,96,26,.55);opacity:0')}></div>
+                <div id="em-row" style={css('position:absolute;left:13.2%;width:73.6%;top:45.4%;height:5.6%;border-radius:8px;background:rgba(58,160,205,.1);border:1.5px solid rgba(58,160,205,.55);opacity:0')}></div>
                 {/* 누른 뒤 열리는 반려견 상세 화면 */}
                 <div id="em-detail" style={css('position:absolute;inset:0;background:#fff;transform:translateX(100%);box-shadow:-20px 0 40px -20px rgba(25,31,40,.3)')}>
                   <img src={`${img}about-dog-detail-169.jpg`} alt="보리 상세 화면: 환자 정보·바이탈·진료 기록" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} />
                 </div>
                 {/* 차팅 카드 */}
-                <div id="em-card" style={css(`position:absolute;left:38%;top:44%;width:30%;background:#fff;border:1px solid #ECE8E2;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK}`)}>
+                <div id="em-card" style={css(`position:absolute;left:38%;top:44%;width:30%;background:#fff;border:1px solid #E4E8EA;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK}`)}>
                   <b style={css('font-size:14px;font-weight:700')}>보리, 오늘 진료 기록</b>
                   <div style={css('display:grid;grid-template-columns:repeat(4,1fr);gap:6px')}>
-                    {[['체중', '28.1kg'], ['체온', '38.6℃'], ['심박', '92'], ['혈압', '142/84']].map(([k, v]) => <div key={k} style={css('background:#FAF7F2;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:2px')}><span style={css('font-size:12px;color:#5B6472;font-weight:600')}>{k}</span><b style={css('font-size:13px;font-weight:700')}>{v}</b></div>)}
+                    {[['체중', '28.1kg'], ['체온', '38.6℃'], ['심박', '92'], ['혈압', '142/84']].map(([k, v]) => <div key={k} style={css('background:#F3F6F9;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:2px')}><span style={css('font-size:12px;color:#5B6472;font-weight:600')}>{k}</span><b style={css('font-size:13px;font-weight:700')}>{v}</b></div>)}
                   </div>
-                  {[['S', '산책 후 오른뒤를 들고 서는 시간이 줄었다고 함'], ['O', '보행 측정 대칭 점수 73점 (직전 64점)'], ['A', 'TPLO 후 회복 순조'], ['P', '2주 뒤 재측정']].map(([k, v]) => <div key={k} style={css('display:flex;gap:8px;font-size:12px;line-height:1.4')}><b style={css('width:14px;color:#B4501A')}>{k}</b><span style={css('color:#3A4250')}>{v}</span></div>)}
+                  {[['S', '산책 후 오른뒤를 들고 서는 시간이 줄었다고 함'], ['O', '보행 측정 대칭 점수 73점 (직전 64점)'], ['A', 'TPLO 후 회복 순조'], ['P', '2주 뒤 재측정']].map(([k, v]) => <div key={k} style={css('display:flex;gap:8px;font-size:12px;line-height:1.4')}><b style={css('width:14px;color:#2B86B0')}>{k}</b><span style={css('color:#3A4250')}>{v}</span></div>)}
                   <div id="em-save" style={css(`align-self:flex-end;height:26px;padding:0 10px;border-radius:7px;background:${ORANGE};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center`)}>저장</div>
                 </div>
                 {/* 커서 */}
@@ -335,12 +335,12 @@ export default function About() {
         </section>
 
         {/* 5. 보고서·경과: 왼쪽 글, 오른쪽에 보고서와 경과 비교 */}
-        <section id="s-rep" style={sceneStyle('s-rep', 5, 'background:#F3EDE4')}>
+        <section id="s-rep" style={sceneStyle('s-rep', 5, 'background:#E6ECF1')}>
           <div id="rp-head" style={css(HEAD_C)}>
             <h2 style={css(T.h2)}>경과 비교부터 3D 모델까지</h2>
           </div>
           <div style={css(MEDIA_C + ';z-index:4')}>
-            <div id="rp-wrap" data-ratio="1.7778" style={css('position:relative;transform-origin:50% 50%;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(25,31,40,.35);border:1px solid #ECE8E2')}>
+            <div id="rp-wrap" data-ratio="1.7778" style={css('position:relative;transform-origin:50% 50%;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(25,31,40,.35);border:1px solid #E4E8EA')}>
               <div id="rp-compare" style={css('position:absolute;inset:0;opacity:0')}>
                 <img src={`${img}about-compare-169.jpg`} alt="기준 회차 대비 경과 비교 화면" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} />
               </div>
@@ -349,21 +349,21 @@ export default function About() {
                 <div id="rp-vet-box" style={css('position:absolute;left:50%;top:3%;bottom:0;width:46%;transform:translateX(-50%);overflow:hidden')}>
                   <img id="rp-report-img" src={`${img}about-report-owner-full.jpg`} alt="보호자용 보고서 전체" style={css('position:absolute;left:0;top:0;width:100%;height:auto;display:block;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45)')} />
                 </div>
-                <div id="rp-card-2" className="rp-card" style={css(`position:absolute;width:24%;background:#fff;border:1px solid #ECE8E2;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK};left:calc(1.5% + var(--cutx, 0px));top:12%`)}>
-                  <span style={css('font-size:12px;font-weight:700;color:#B4501A;letter-spacing:.02em')}>보고서</span>
+                <div id="rp-card-2" className="rp-card" style={css(`position:absolute;width:24%;background:#fff;border:1px solid #E4E8EA;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK};left:calc(1.5% + var(--cutx, 0px));top:12%`)}>
+                  <span style={css('font-size:12px;font-weight:700;color:#2B86B0;letter-spacing:.02em')}>보고서</span>
                   <b style={css('font-size:14px;font-weight:700;line-height:1.35')}>보호자용과 수의사용을 따로 만듭니다</b>
-                  <div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>보호자용은 주요 결과 한 줄과 그림으로</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>수의사용은 관절별 수치와 보행 주기 그래프로</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>PDF 로 바로 내려받습니다</span></div>
+                  <div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>보호자용은 주요 결과 한 줄과 그림으로</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>수의사용은 관절별 수치와 보행 주기 그래프로</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>PDF 로 바로 내려받습니다</span></div>
                 </div>
               </div>
               <div id="rp-3d" style={css('position:absolute;inset:0;background:#fff;transform:translateX(100%);box-shadow:-20px 0 40px -20px rgba(25,31,40,.3)')}>
                 <div style={css('position:absolute;inset:0;background:#FAF9F5')}></div>
                 <div style={css('position:absolute;inset:0;transform:scale(.93);transform-origin:50% 0')}>
                 <img src={`${img}about-3d-169.jpg`} alt="3D 보행 모델 화면" style={css('position:absolute;inset:0;width:100%;height:100%;object-fit:cover')} />
-                <div id="rp-tip" style={css(`position:absolute;left:31%;top:49%;transform:translate(8px,-100%);background:${INK};color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);white-space:nowrap;opacity:0`)}>오른뒤 무릎 <span style={css('color:#FF9A5C')}>32°</span>, 왼뒤 53°</div>
-                <div id="rp-card-3" className="rp-card" style={css(`position:absolute;width:24%;background:#fff;border:1px solid #ECE8E2;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK};right:calc(5.5% + var(--cutx, 0px) / 0.93);top:63%;width:25%`)}>
-                  <span style={css('font-size:12px;font-weight:700;color:#B4501A;letter-spacing:.02em')}>3D 모델</span>
+                <div id="rp-tip" style={css(`position:absolute;left:31%;top:49%;transform:translate(8px,-100%);background:${INK};color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);white-space:nowrap;opacity:0`)}>오른뒤 무릎 <span style={css('color:#5CB8E0')}>32°</span>, 왼뒤 53°</div>
+                <div id="rp-card-3" className="rp-card" style={css(`position:absolute;width:24%;background:#fff;border:1px solid #E4E8EA;border-radius:14px;box-shadow:0 24px 50px -20px rgba(25,31,40,.4);padding:14px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;color:${INK};right:calc(5.5% + var(--cutx, 0px) / 0.93);top:63%;width:25%`)}>
+                  <span style={css('font-size:12px;font-weight:700;color:#2B86B0;letter-spacing:.02em')}>3D 모델</span>
                   <b style={css('font-size:14px;font-weight:700;line-height:1.35')}>측정한 수치로 다시 걷습니다</b>
-                  <div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>덜 쓰는 다리를 붉게 표시합니다</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>다리에 마우스를 올리면 각도를 보여줍니다</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#B4501A;font-weight:700')}>·</span><span>기준 회차를 겹쳐 볼 수 있습니다</span></div>
+                  <div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>덜 쓰는 다리를 붉게 표시합니다</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>다리에 마우스를 올리면 각도를 보여줍니다</span></div><div style={css('display:flex;gap:7px;font-size:12px;line-height:1.45;color:#3A4250')}><span style={css('color:#2B86B0;font-weight:700')}>·</span><span>기준 회차를 겹쳐 볼 수 있습니다</span></div>
                 </div>
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function About() {
           </div>
           <div style={css('width:min(1312px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px')}>
             {TRUST.map(([h, p]) => (
-              <div key={h} className="tr-up" style={css('background:#fff;border:1px solid #ECE8E2;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;opacity:0')}>
+              <div key={h} className="tr-up" style={css('background:#fff;border:1px solid #E4E8EA;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;opacity:0')}>
                 <b style={css(`font-size:18px;line-height:1.35;font-weight:700;letter-spacing:-0.02em;color:${INK}`)}>{h}</b>
                 <span style={css(`font-size:15px;line-height:1.6;font-weight:500;color:${INK2}`)}>{p}</span>
               </div>

@@ -14,7 +14,7 @@ export function OwnerChangeStrip({ acct, r, gait }: { acct: Account; r: Result; 
   const any = ch.legs.some((x) => x.joints.length)
   const allShort = ch.legs.filter((x) => x.compared).every((x) => x.short)
   return (
-    <div style={css('display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:12px;border:1px solid #ECE8E2')}>
+    <div style={css('display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:12px;border:1px solid #E4E8EA')}>
       <span style={css('display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700')}>
         <span>{ch.baseLabel}({ch.baseDate})와 비교</span>
         <span style={css('font-weight:600;color:#5B6472')}>{ch.modelChanged ? '분석 방식이 달라 값만 견줄 수 있어요' : allShort ? '쓴 걸음 수가 모자라 값만 견줄 수 있어요' : any ? '달라진 다리만 주황으로 표시했어요' : '네 다리 모두 오차 범위 안이에요'}</span>
@@ -24,9 +24,9 @@ export function OwnerChangeStrip({ acct, r, gait }: { acct: Account; r: Result; 
           const x = ch.legs.find((l) => l.code === code)!
           const on = x.joints.length > 0
           return (
-            <div key={code} style={css(`padding:8px 10px;border-radius:10px;display:flex;flex-direction:column;gap:2px;border:1px solid ${on ? '#E7A77A' : '#ECE8E2'};background:${on ? '#FCEEE3' : '#FAF7F2'}`)}>
-              <b style={css(`font-size:13px;color:${on ? '#A8481A' : '#3A4250'}`)}>{LEG_NAME[code]}</b>
-              <span style={css(`font-size:13px;line-height:1.45;color:${on ? '#A8481A' : '#5B6472'}`)}>{legNote(x)}</span>
+            <div key={code} style={css(`padding:8px 10px;border-radius:10px;display:flex;flex-direction:column;gap:2px;border:1px solid ${on ? '#86C4E1' : '#E4E8EA'};background:${on ? '#E6F4FA' : '#F3F6F9'}`)}>
+              <b style={css(`font-size:13px;color:${on ? '#24789F' : '#3A4250'}`)}>{LEG_NAME[code]}</b>
+              <span style={css(`font-size:13px;line-height:1.45;color:${on ? '#24789F' : '#5B6472'}`)}>{legNote(x)}</span>
             </div>
           )
         })}
@@ -41,8 +41,8 @@ export function OwnerAdvice({ og }: { og: OwnerGuide }) {
   return (
     <div className="rep-p2" style={css('display:flex;flex-direction:column;gap:14px')}>
       <b style={css('font-size:18px')}>보호자가 알아 두면 좋은 점</b>
-      <div style={css('padding:14px 18px;border-radius:12px;background:#FFF9F4;border:1px solid #F0DCCB;font-size:15px;line-height:1.6;font-weight:600')}>{og.what}</div>
-      <div style={css('padding:14px 18px;border-radius:12px;border:1px solid #ECE8E2;display:flex;flex-direction:column;gap:10px')}>
+      <div style={css('padding:14px 18px;border-radius:12px;background:#F7F8F9;border:1px solid #D1E0EA;font-size:15px;line-height:1.6;font-weight:600')}>{og.what}</div>
+      <div style={css('padding:14px 18px;border-radius:12px;border:1px solid #E4E8EA;display:flex;flex-direction:column;gap:10px')}>
         <b style={css('font-size:15px;color:#3A4250')}>다음 방문까지 할 일</b>
         <div style={css('display:flex;flex-direction:column;gap:6px')}>
           {a.todo.map((x) => <span key={x} style={css('font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid #CFE3D6')}>{x}</span>)}
@@ -51,12 +51,12 @@ export function OwnerAdvice({ og }: { og: OwnerGuide }) {
           <>
             <b style={css('font-size:14px;color:#5B6472;margin-top:2px')}>집에서 지켜봐 주세요</b>
             <div style={css('display:flex;flex-direction:column;gap:6px')}>
-              {a.watch.map((x) => <span key={x} style={css('font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid #F2C9AE')}>{x}</span>)}
+              {a.watch.map((x) => <span key={x} style={css('font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid #B9DDEE')}>{x}</span>)}
             </div>
           </>
         ) : null}
       </div>
-      <div style={css('padding:14px 18px;border-radius:12px;background:#FCEEE3;border:1px solid #F0D2BC;font-size:14px;line-height:1.6;color:#8A3F12')}>
+      <div style={css('padding:14px 18px;border-radius:12px;background:#E6F4FA;border:1px solid #C4E3F1;font-size:14px;line-height:1.6;color:#1D6487')}>
         <b>이럴 때는 병원에 연락하세요</b>
         <div style={css('margin-top:6px;display:flex;flex-direction:column;gap:2px')}>{a.contact.map((u, i) => <span key={i}>· {u}</span>)}</div>
       </div>

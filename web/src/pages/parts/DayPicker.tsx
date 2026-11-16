@@ -1,9 +1,9 @@
 // 홈 "오늘" 탭의 날짜 고르기(11-09 QA: 지난주 왔던 반려견을 날짜로 찾기). ◀ 날짜 ▶ 와, 날짜를 누르면 여는 달력.
-// 디자인은 서비스와 같게: Pretendard(상속), 주황 #D2601A, 크림 바탕, 둥근 모서리. 기록이 있는 날은 점, 오늘 이후는 고를 수 없다.
+// 디자인은 서비스와 같게: Pretendard(상속), 주황 #3AA0CD, 크림 바탕, 둥근 모서리. 기록이 있는 날은 점, 오늘 이후는 고를 수 없다.
 import { useEffect, useRef, useState } from 'react'
 import { css } from '../../app/css'
 
-const ORANGE = '#D2601A', INK = '#1B2433', SUB = '#5B6472', LINE = '#E2DCD3'
+const ORANGE = '#3AA0CD', INK = '#1B2433', SUB = '#5B6472', LINE = '#D5DBE0'
 const WEEK = ['일', '월', '화', '수', '목', '금', '토']
 const pad = (n: number) => String(n).padStart(2, '0')
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`
@@ -37,9 +37,9 @@ export function DayPicker({ day, today, marks, go }: { day: string; today: strin
         {dayLabel(day)}
       </button>
       <button type="button" aria-label="다음날" disabled={day >= today} onClick={() => go(addDays(day, 1))} style={{ ...arrow, opacity: day >= today ? 0.35 : 1, cursor: day >= today ? 'default' : 'pointer' }}><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-      {day !== today ? <button type="button" onClick={() => go(today)} style={{ height: 44, padding: '0 12px', borderRadius: 10, border: 'none', background: '#FCEEE3', color: '#B4501A', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>오늘로</button> : null}
+      {day !== today ? <button type="button" onClick={() => go(today)} style={{ height: 44, padding: '0 12px', borderRadius: 10, border: 'none', background: '#E6F4FA', color: '#2B86B0', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>오늘로</button> : null}
       {open ? (
-        <div role="dialog" aria-label="날짜 고르기" style={css('position:absolute;top:46px;left:0;z-index:30;width:308px;padding:14px;border-radius:16px;background:#fff;border:1px solid #ECE8E2;box-shadow:0 14px 34px rgba(27,36,51,.14)')}>
+        <div role="dialog" aria-label="날짜 고르기" style={css('position:absolute;top:46px;left:0;z-index:30;width:308px;padding:14px;border-radius:16px;background:#fff;border:1px solid #E4E8EA;box-shadow:0 14px 34px rgba(27,36,51,.14)')}>
           <div style={css('display:flex;align-items:center;justify-content:space-between;margin-bottom:8px')}>
             <button type="button" aria-label="이전 달" onClick={() => setYm(m ? [y, m - 1] : [y - 1, 11])} style={{ ...arrow, width: 32, height: 44, border: 'none' }}><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
             <b style={css('font-size:15px;letter-spacing:-0.3px')}>{y}년 {m + 1}월</b>

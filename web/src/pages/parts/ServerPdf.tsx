@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { css } from '../../app/css'
 import { ApiError, api, fileHref, type ReportOut } from '../../api/client'
 
-const BTN = 'height:44px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #E2DCD3;display:flex;align-items:center;font-size:15px;font-weight:700'
-const MAIN = 'height:44px;padding:0 18px;border-radius:12px;background:#D2601A;color:#fff;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer'
+const BTN = 'height:44px;padding:0 18px;border-radius:12px;background:#fff;border:1px solid #D5DBE0;display:flex;align-items:center;font-size:15px;font-weight:700'
+const MAIN = 'height:44px;padding:0 18px;border-radius:12px;background:#3AA0CD;color:#fff;display:flex;align-items:center;font-size:15px;font-weight:700;cursor:pointer'
 const POLL_MS = 3000 // 백엔드 명세: PENDING·GENERATING 인 판본이 있는 동안 3초마다
 
 const busy = (r: ReportOut | undefined) => !r || r.status === 'PENDING' || r.status === 'GENERATING'

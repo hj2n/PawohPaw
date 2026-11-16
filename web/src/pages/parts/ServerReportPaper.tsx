@@ -51,11 +51,11 @@ function CompareTable({ g, vet }: { g: ReportContentGait; vet: boolean }) {
   const cols = vet ? '1.9fr 1fr 1fr 1fr 1fr' : '1.9fr 1fr 1fr 1fr'
   return (
     <div style={css('display:flex;flex-direction:column;font-size:14px;font-variant-numeric:tabular-nums')}>
-      <div style={css(`display:grid;grid-template-columns:${cols};gap:8px;color:#5B6472;font-size:13px;padding:8px 6px 6px;border-bottom:1px solid #ECE8E2`)}>
+      <div style={css(`display:grid;grid-template-columns:${cols};gap:8px;color:#5B6472;font-size:13px;padding:8px 6px 6px;border-bottom:1px solid #E4E8EA`)}>
         <b>{g.label}</b><span style={css('text-align:right')}>왼쪽</span><span style={css('text-align:right')}>오른쪽</span><span style={css('text-align:right')}>차이</span>{vet ? <span style={css('text-align:right')}>대칭 지수</span> : null}
       </div>
       {g.compare.map((x, i) => (
-        <div key={i} style={css(`display:grid;grid-template-columns:${cols};gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid #F2EFEA;background:${x === top ? '#FAF8F5' : 'transparent'}`)}>
+        <div key={i} style={css(`display:grid;grid-template-columns:${cols};gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid #EBEEF1;background:${x === top ? '#F6F8F9' : 'transparent'}`)}>
           <span><b style={css('font-size:14px')}>{x.pair_label} {x.label}</b>{!x.comparable && x.reason ? <><br /><span style={css('font-size:12px;color:#5B6472')}>{x.reason}</span></> : null}</span>
           <span style={css('text-align:right')}>{x.left}</span>
           <span style={css('text-align:right')}>{x.right}</span>
@@ -67,13 +67,13 @@ function CompareTable({ g, vet }: { g: ReportContentGait; vet: boolean }) {
   )
 }
 
-const CHANGE_BADGE: Record<string, [string, string]> = { INCREASE: ['#1B2433', '#fff'], DECREASE: ['#1B2433', '#fff'], WITHIN_RANGE: ['#EEE8DF', '#3A4250'] }
+const CHANGE_BADGE: Record<string, [string, string]> = { INCREASE: ['#1B2433', '#fff'], DECREASE: ['#1B2433', '#fff'], WITHIN_RANGE: ['#E1E7EC', '#3A4250'] }
 
 function ChangeBadge({ x }: { x: ReportContentChangeCell }) {
   const label = x.change_label ?? (x.note ? '비교 불가' : null)
   if (!label) return <span></span>
   const [bg, fg] = (x.change && CHANGE_BADGE[x.change]) || ['#fff', '#5B6472']
-  return <span style={css(`justify-self:end;height:24px;padding:0 9px;border-radius:12px;background:${bg};color:${fg};border:1px solid ${bg === '#fff' ? '#D8D2C8' : bg};font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap`)}>{label}</span>
+  return <span style={css(`justify-self:end;height:24px;padding:0 9px;border-radius:12px;background:${bg};color:${fg};border:1px solid ${bg === '#fff' ? '#CAD1D6' : bg};font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap`)}>{label}</span>
 }
 
 /** 직전 회차와 비교 표(서버 changes 그대로): 수치·다리 | 직전 → 이번 | 차이 | 변화 */
@@ -81,11 +81,11 @@ function ChangesTable({ g }: { g: ReportContentGait }) {
   if (!g.changes.length) return null
   return (
     <div style={css('display:flex;flex-direction:column;font-variant-numeric:tabular-nums')}>
-      <b style={css('font-size:14px;color:#3A4250;padding:10px 0 6px;border-bottom:1px solid #ECE8E2')}>{g.label}</b>
+      <b style={css('font-size:14px;color:#3A4250;padding:10px 0 6px;border-bottom:1px solid #E4E8EA')}>{g.label}</b>
       {g.changes.flatMap((row) => LIMB_ORDER.filter((l) => row.cells[l]).map((limb) => {
         const x = row.cells[limb]!
         return (
-          <div key={row.metric_code + limb} className="rep-cmp-row" style={css('display:grid;grid-template-columns:1.6fr 1.4fr 0.9fr 92px;gap:12px;align-items:center;min-height:42px;box-sizing:border-box;padding:9px 6px;border-bottom:1px solid #F2EFEA')}>
+          <div key={row.metric_code + limb} className="rep-cmp-row" style={css('display:grid;grid-template-columns:1.6fr 1.4fr 0.9fr 92px;gap:12px;align-items:center;min-height:42px;box-sizing:border-box;padding:9px 6px;border-bottom:1px solid #EBEEF1')}>
             <span style={css('font-size:14px')}><b>{row.label}</b> <span style={css('color:#5B6472;font-size:13px;font-weight:600')}>{LIMB_NAME[limb] ?? limb}</span>{x.note ? <><br /><span style={css('font-size:12px;color:#5B6472')}>{x.note}</span></> : null}</span>
             <span style={css('font-size:14px;color:#5B6472;text-align:right')}>{x.previous} → <b style={css('color:#1B2433')}>{x.current}</b></span>
             <span style={css('font-size:14px;text-align:right')}>{x.diff ?? ''}</span>
@@ -119,7 +119,7 @@ export function ServerReportPaper({ c, knee }: { c: ReportContentOut; knee?: Kne
   return (
     <div className="print-paper" data-report-source="server" data-template-version={c.template_version} style={css('background:#fff;border-radius:6px;box-shadow:0 18px 50px rgba(27,36,51,.1);padding:48px 52px;display:flex;flex-direction:column;gap:22px;min-height:960px')}>
       <div style={css('display:flex;align-items:center;justify-content:space-between')}><div style={css('display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800')}><img src={staticUrl('assets/logo.png')} alt="" style={css('width:28px;height:28px;object-fit:contain')} />Paw oh Paw</div><span style={css('font-size:13px;color:#5B6472')}>{s.edition_label}</span></div>
-      <div style={css('height:3px;background:#D2601A;width:56px')}></div>
+      <div style={css('height:3px;background:#3AA0CD;width:56px')}></div>
       <div>
         <div className="rep-title" style={css('font-size:28px;font-weight:800;letter-spacing:-0.9px')}>{s.title}</div>
         <div style={css('font-size:14px;color:#5B6472;margin-top:6px')}>{sub}</div>
@@ -127,14 +127,14 @@ export function ServerReportPaper({ c, knee }: { c: ReportContentOut; knee?: Kne
       </div>
 
       {/* 첫 쪽 요약: 주요 결과(sentences.summary) · 직전 회차(previous_note·previous_gaps) */}
-      <div className="rep-summary" style={css('display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:14px;padding:16px 20px;border-radius:14px;border:1.5px solid #E9D3C2;background:#FFF9F4;font-size:15px;line-height:1.5')}>
-        <b style={css('color:#A8481A')}>주요 결과</b><span style={css('display:flex;flex-direction:column;gap:4px')}>{s.summary.map((x, i) => <span key={i}>{x}</span>)}</span>
-        {previous.length ? <><b style={css('color:#A8481A')}>직전 회차</b><span style={css('display:flex;flex-direction:column;gap:4px')}>{previous.map((x, i) => <span key={i}>{x}</span>)}</span></> : null}
+      <div className="rep-summary" style={css('display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:14px;padding:16px 20px;border-radius:14px;border:1.5px solid #C8D8E3;background:#F7F8F9;font-size:15px;line-height:1.5')}>
+        <b style={css('color:#24789F')}>주요 결과</b><span style={css('display:flex;flex-direction:column;gap:4px')}>{s.summary.map((x, i) => <span key={i}>{x}</span>)}</span>
+        {previous.length ? <><b style={css('color:#24789F')}>직전 회차</b><span style={css('display:flex;flex-direction:column;gap:4px')}>{previous.map((x, i) => <span key={i}>{x}</span>)}</span></> : null}
       </div>
 
       {/* 한눈에: 좌우 대칭 점수(session.symmetry_score), 기준 회차 대비(baseline) */}
       {score != null ? (
-        <div style={css('display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px 22px;border-radius:14px;background:#FAF7F2')}>
+        <div style={css('display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px 22px;border-radius:14px;background:#F3F6F9')}>
           <div style={css('display:flex;flex-direction:column;gap:2px')}>
             <span style={css('font-size:14px;font-weight:700;color:#5B6472')}>좌우 대칭 지수</span>
             <b style={css(`font-size:44px;letter-spacing:-1px;line-height:1.1;color:${lv ? LEVEL_STYLE[lv].text : '#1B2433'}`)}>{score}<span style={css('font-size:18px')}>%</span></b>
@@ -177,7 +177,7 @@ export function ServerReportPaper({ c, knee }: { c: ReportContentOut; knee?: Kne
           const p = pv[pair]
           const x = p.line
           return (
-            <div key={pair} className="rep-pair" style={css('padding:16px 18px;border-radius:12px;border:1px solid #ECE8E2;display:flex;flex-direction:column;gap:6px')}>
+            <div key={pair} className="rep-pair" style={css('padding:16px 18px;border-radius:12px;border:1px solid #E4E8EA;display:flex;flex-direction:column;gap:6px')}>
               <span style={css('display:flex;justify-content:space-between;font-size:14px;font-weight:700')}><span>{pair === 'FORE' ? '앞다리' : '뒷다리'}</span>{p.level ? <span style={css(`color:${LEVEL_STYLE[p.level].text}`)}>{LEVEL_STYLE[p.level].name}</span> : null}</span>
               {x ? (
                 <>
@@ -194,7 +194,7 @@ export function ServerReportPaper({ c, knee }: { c: ReportContentOut; knee?: Kne
       {!vet && s.caution.length ? (
         <div className="rep-p2" style={css('display:flex;flex-direction:column;gap:10px')}>
           <b style={css('font-size:18px')}>참고</b>
-          {s.caution.map((x, i) => <div key={i} style={css('padding:12px 18px;border-radius:12px;background:#FFF9F4;border:1px solid #F0DCCB;font-size:15px;line-height:1.6')}>{x}</div>)}
+          {s.caution.map((x, i) => <div key={i} style={css('padding:12px 18px;border-radius:12px;background:#F7F8F9;border:1px solid #D1E0EA;font-size:15px;line-height:1.6')}>{x}</div>)}
         </div>
       ) : null}
 
@@ -225,9 +225,9 @@ export function ServerReportPaper({ c, knee }: { c: ReportContentOut; knee?: Kne
         <div className="rep-sec" style={css('display:flex;flex-direction:column;gap:6px')}>
           <b style={css('font-size:15px')}>지금까지 좌우 대칭 지수</b>
           <svg className="rep-trend" viewBox="0 0 360 100" style={css('width:100%;max-width:560px')}>
-            <polyline points={trend.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#D2601A" strokeWidth="2.5" strokeLinejoin="round"></polyline>
+            <polyline points={trend.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#3AA0CD" strokeWidth="2.5" strokeLinejoin="round"></polyline>
             {trend.map((p, i) => (
-              <Fragment key={i}><circle cx={p.x} cy={p.y} r={p.cur ? 5 : 3.5} fill={p.cur ? '#D2601A' : '#fff'} stroke="#D2601A" strokeWidth="2"></circle><text x={p.x} y={p.y - 9} textAnchor="middle" fontSize="12" fill="#3A4250" fontWeight={p.cur ? 700 : 400}>{p.v}</text><text x={p.x} y="97" textAnchor="middle" fontSize="12" fill="#5B6472">{p.t}</text></Fragment>
+              <Fragment key={i}><circle cx={p.x} cy={p.y} r={p.cur ? 5 : 3.5} fill={p.cur ? '#3AA0CD' : '#fff'} stroke="#3AA0CD" strokeWidth="2"></circle><text x={p.x} y={p.y - 9} textAnchor="middle" fontSize="12" fill="#3A4250" fontWeight={p.cur ? 700 : 400}>{p.v}</text><text x={p.x} y="97" textAnchor="middle" fontSize="12" fill="#5B6472">{p.t}</text></Fragment>
             ))}
           </svg>
         </div>

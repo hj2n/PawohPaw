@@ -199,18 +199,18 @@ export function serverCompareRows(o: CompareOut, focus?: string | null) {
   const rows = items.map((x, i) => {
     const u = UNIT[x.unit] ?? ''
     const isFocus = !!focus && x.limb === focus
-    const bt = i ? '1px solid #F2EFEA' : 'none'
+    const bt = i ? '1px solid #EBEEF1' : 'none'
     const limb = (LIMB_K[x.limb] ?? x.limb) + (isFocus ? ' (관심 다리)' : '') + `, ${GAIT_NAME[x.gait_type] ?? x.gait_type}`
     if (x.base_value == null || x.target_value == null) {
-      return { n: CMP_NAME[x.metric_code], limb, lc: '#5B6472', vals: x.note?.message ?? '한쪽 회차에서 측정 불가', j: '비교 불가', bg: '#F4F2EE', c: '#5B6472', bt }
+      return { n: CMP_NAME[x.metric_code], limb, lc: '#5B6472', vals: x.note?.message ?? '한쪽 회차에서 측정 불가', j: '비교 불가', bg: '#EFF1F3', c: '#5B6472', bt }
     }
     const d = x.diff ?? x.target_value - x.base_value
     const du = u === '%' ? '%p' : u // 퍼센트 값끼리의 차이는 %p
     const j = x.judgement === 'INCREASE' ? `▲ 증가 ${fmt(Math.abs(d))}${du}` : x.judgement === 'DECREASE' ? `▼ 감소 ${fmt(Math.abs(d))}${du}` : x.judgement === 'WITHIN_RANGE' ? '범위 안' : '값만'
     const moved = x.judgement === 'INCREASE' || x.judgement === 'DECREASE'
     return {
-      n: CMP_NAME[x.metric_code], limb, lc: isFocus ? '#B4501A' : '#5B6472', vals: `${fmt(x.base_value)}${u} → ${fmt(x.target_value)}${u}`,
-      j, bg: moved ? '#EEE8DF' : '#F4F2EE', c: moved ? '#1B2433' : '#5B6472', bt,
+      n: CMP_NAME[x.metric_code], limb, lc: isFocus ? '#2B86B0' : '#5B6472', vals: `${fmt(x.base_value)}${u} → ${fmt(x.target_value)}${u}`,
+      j, bg: moved ? '#E1E7EC' : '#EFF1F3', c: moved ? '#1B2433' : '#5B6472', bt,
     }
   })
   return { rows, modelChanged: o.model_changed, baseDate: o.base.measured_on, tDate: o.target.measured_on }

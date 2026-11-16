@@ -106,8 +106,8 @@ export function delta(a: number, b: number | null | undefined, unit: string): st
 
 export function avatar(on: boolean) {
   return {
-    ring: on ? '0 0 0 3px #FAF9F6,0 0 0 6px #D2601A' : 'none',
-    av: on ? '#FCEEE3' : '#EEEAE4', avc: on ? '#A8481A' : '#5B6472',
+    ring: on ? '0 0 0 3px #F7F8F9,0 0 0 6px #3AA0CD' : 'none',
+    av: on ? '#E6F4FA' : '#E6EAEC', avc: on ? '#24789F' : '#5B6472',
     nc: on ? '#1B2433' : '#5B6472', nw: on ? 700 : 500,
   }
 }
@@ -287,7 +287,7 @@ export function result_view(acct: Account, r: Result, gait = 'trot', home = fals
       + (hasM(r) ? ' 걸음 길이·발 들림 높이는 등 길이(T13~장골능) 대비이며, 문헌 값(어깨뼈~고관절 기준)과 비교할 때는 1.92로 나눕니다.' : ''),
   }
   rp.rows.forEach((row: { bg?: string }, i: number) => {
-    row.bg = i % 2 ? '#fff' : '#FAF8F5'
+    row.bg = i % 2 ? '#fff' : '#F6F8F9'
   })
   return { rd, rp }
 }
@@ -301,7 +301,7 @@ export function dog_detail(acct: Account, d: Dog) {
     id: r.id, no: `${sess_no(acct, r)}회차`, date: r.date, w: wkg(r.w), by: r.by || '—',
     pass: r.st === 'fail' ? '—' : `${r.ps[1]} / ${r.ps[0]}`, model: r.model,
     rep: r.rep ? '있음' : '—', base: r.id === b_id, canBase: r.st !== 'fail' && r.id !== b_id,
-    ...st_chip(r.st), bt: i ? '1px solid #F2EFEA' : 'none',
+    ...st_chip(r.st), bt: i ? '1px solid #EBEEF1' : 'none',
   }))
   return {
     name: d.name, desc: `${desc(d)}, ${SEX[d.sex || 'm'] ?? 'None'}`,
@@ -658,7 +658,7 @@ export function analysis_rows(acct: Account, rs: Result[]) {
 
 /** 분석 표의 대칭 지수 배지: 수준별 색, 직전 유효 회차 대비 오르내림 */
 export function sym_view(acct: Account, r: Result): { sym_bg: string; sym_c: string; sym_d: string; sym_dc?: string } {
-  if (r.st === 'fail') return { sym_bg: '#F2EFEA', sym_c: '#5B6472', sym_d: '' }
+  if (r.st === 'fail') return { sym_bg: '#EBEEF1', sym_c: '#5B6472', sym_d: '' }
   const lv = r.sym >= 90 ? [90, '', '#DCEFE2', '#2E7A4F'] : r.sym >= 80 ? [80, '', '#FBEBC8', '#8A6100']
     : [0, '', '#FBE0D9', '#C2412D'] // 회차 균형 점수 기준(다리 하나 차이 기준 _LEVEL 과 다름)
   const prev = acct.results.find((x) => x.dog === r.dog && x.st !== 'fail' && (x.day < r.day || (x.day === r.day && x.time < r.time)))
@@ -692,9 +692,9 @@ export function today_rows(acct: Account, dogs: Dog[], day = isoToday()) {
     const steps: [string, string, string][] = []
     if (vit) steps.push(['바이탈', '#E7EEFB', '#3B5BA9'])
     if (notes.some((n) => n.cat in SOAP)) steps.push(['진료 기록', '#E3F1E7', '#2E7A4F'])
-    if (live.has(d.id)) steps.push(['분석 중', '#FCEEE3', '#A8481A'])
+    if (live.has(d.id)) steps.push(['분석 중', '#E6F4FA', '#24789F'])
     for (const r of res) {
-      steps.push([r.st === 'fail' ? '재촬영 필요' : '보행 측정', r.st === 'fail' ? '#FBE0D9' : '#F1ECE5', r.st === 'fail' ? '#C2412D' : '#5B6472'])
+      steps.push([r.st === 'fail' ? '재촬영 필요' : '보행 측정', r.st === 'fail' ? '#FBE0D9' : '#E7ECEF', r.st === 'fail' ? '#C2412D' : '#5B6472'])
     }
     const done = notes.some((n) => n.cat in SOAP)
     const first = sorted(notes, (n) => n.at)[0]
@@ -771,7 +771,7 @@ export function memos(d: Dog) {
     at: dotAt(n.at), author: n.author,
     revs: n.revs.map(([a, w, t]) => ({ at: dotAt(a), author: w, text: t })),
   }))
-  if (d.memo) rows.push({ id: '', cat: '등록', bg: '#F1ECE5', c: '#5B6472', text: d.memo, imp: false, at: '', author: '', revs: [] })
+  if (d.memo) rows.push({ id: '', cat: '등록', bg: '#E7ECEF', c: '#5B6472', text: d.memo, imp: false, at: '', author: '', revs: [] })
   return rows
 }
 
@@ -804,9 +804,9 @@ export function visits(acct: Account, d: Dog) {
     const x = by.get(day)!
     const res = sorted(x.res, (r) => r.time)
     const rl = res[res.length - 1]
-    const tags = x.hist.map((h) => ({ t: h.kind, bg: h.kind === '수술' ? '#FCEEE3' : '#EEF1F6', c: h.kind === '수술' ? '#A8481A' : '#4A5A78' }))
-    if (res.length) tags.push({ t: '보행 측정', bg: '#F1ECE5', c: '#5B6472' })
-    if (x.imgs.length) tags.push({ t: `영상 ${x.imgs.length}`, bg: '#F1ECE5', c: '#5B6472' })
+    const tags = x.hist.map((h) => ({ t: h.kind, bg: h.kind === '수술' ? '#E6F4FA' : '#EEF1F6', c: h.kind === '수술' ? '#24789F' : '#4A5A78' }))
+    if (res.length) tags.push({ t: '보행 측정', bg: '#E7ECEF', c: '#5B6472' })
+    if (x.imgs.length) tags.push({ t: `영상 ${x.imgs.length}`, bg: '#E7ECEF', c: '#5B6472' })
     const a = x.soap.flatMap((gr) => gr.parts).find((p) => p.cat === 'A' || p.cat === 'S')?.text ?? ''
     const title = x.hist.length ? head(x.hist[0].title) : a || (
       res.length && rl.st !== 'fail' ? `보행 측정, 대칭 점수 ${rl.sym}점` : res.length ? '보행 측정, 재촬영 필요'
@@ -1105,18 +1105,18 @@ export function compare_view(acct: Account, d: Dog, mode: string, tk: string) {
   const order = sorted([..._CMP.entries()], ([i, p]) => [d.focus && p[1] === d.focus ? 0 : p[2] ? 1 : 2, i])
   const rows = order.map(([, [n, limb, fn, u]], i) => {
     const focus = !!d.focus && limb === d.focus
-    const bt = i ? '1px solid #F2EFEA' : 'none'
-    if (!fn) return { n, limb: LIMB[limb!], lc: '#5B6472', vals: '한쪽 회차에서 측정 불가', j: '비교 불가', bg: '#F4F2EE', c: '#5B6472', bt }
+    const bt = i ? '1px solid #EBEEF1' : 'none'
+    if (!fn) return { n, limb: LIMB[limb!], lc: '#5B6472', vals: '한쪽 회차에서 측정 불가', j: '비교 불가', bg: '#EFF1F3', c: '#5B6472', bt }
     const bv = fn(b)
     const tv = fn(t)
     const df = tv - bv
     const in_range = Math.abs(df) <= 1
     return {
       n, limb: limb ? LIMB[limb] + (focus ? ' (관심 다리)' : '') : '전체',
-      lc: focus ? '#B4501A' : '#5B6472', vals: `${bv}${u} → ${tv}${u}`,
+      lc: focus ? '#2B86B0' : '#5B6472', vals: `${bv}${u} → ${tv}${u}`,
       // 퍼센트 값끼리의 차이는 %p(백엔드 회차 비교 vet.ts serverCompareRows 와 같은 표기)
       j: in_range ? '범위 안' : df > 0 ? `▲ 증가 ${df}${u === '%' ? '%p' : u}` : `▼ 감소 ${-df}${u === '%' ? '%p' : u}`,
-      bg: in_range ? '#F4F2EE' : '#EEE8DF', c: in_range ? '#5B6472' : '#1B2433', bt,
+      bg: in_range ? '#EFF1F3' : '#E1E7EC', c: in_range ? '#5B6472' : '#1B2433', bt,
     }
   })
   const [left_fn, right_fn] = _TREND[tk] ?? _TREND.rom

@@ -10,7 +10,7 @@ export function QualityLine({ r, kind }: { r: Result; kind: string }) {
   return (
     <span style={css('flex-basis:100%;display:flex;flex-direction:column;gap:3px;font-size:13px;color:#3A4250')}>
       <span>다리 쪽별 쓴 걸음 <b style={css('font-variant-numeric:tabular-nums')}>{sidesText(q)}</b></span>
-      {q.hint ? <span style={css('color:#A8481A')}>{q.hint}</span> : null}
+      {q.hint ? <span style={css('color:#24789F')}>{q.hint}</span> : null}
       {kind === 'v' && q.judgeNote ? <span style={css('color:#5B6472')}>{q.judgeNote}</span> : null}
     </span>
   )
@@ -37,7 +37,7 @@ export function QualityCard({ r }: { r: Result }) {
   const ok = !q.hint
   const ex = excludeSummary(r.ex)
   return (
-    <div className="no-print" style={css(`display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:14px;background:#fff;border:1px solid ${ok ? '#ECE8E2' : '#F0D2BC'}`)}>
+    <div className="no-print" style={css(`display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:14px;background:#fff;border:1px solid ${ok ? '#E4E8EA' : '#C4E3F1'}`)}>
       <div style={css('display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap')}>
         <b style={css('font-size:15px')}>측정 신뢰도</b>
         <span style={css('font-size:13px;color:#5B6472')}>쪽마다 {MIN_PASSES}번 이상 쓴 걸음이 있어야 지난 측정과 변화를 판단해요. 권장 촬영은 회차마다 약 20번(좌우 반반)</span>
@@ -50,16 +50,16 @@ export function QualityCard({ r }: { r: Result }) {
             <div key={s.side} style={css('display:flex;flex-direction:column;gap:6px')}>
               <span style={css('display:flex;justify-content:space-between;font-size:14px')}>
                 <span>{s.side} 다리 쪽</span>
-                <b style={css(`font-variant-numeric:tabular-nums;color:${s.need ? '#B4501A' : '#1B2433'}`)}>{n} / {MIN_PASSES}</b>
+                <b style={css(`font-variant-numeric:tabular-nums;color:${s.need ? '#2B86B0' : '#1B2433'}`)}>{n} / {MIN_PASSES}</b>
               </span>
-              <span style={css('height:8px;border-radius:4px;background:#F2EEE8;overflow:hidden')}>
-                <span style={css(`display:block;height:100%;width:${pct}%;background:${s.need ? '#E9A26B' : '#D2601A'}`)}></span>
+              <span style={css('height:8px;border-radius:4px;background:#EAEEF0;overflow:hidden')}>
+                <span style={css(`display:block;height:100%;width:${pct}%;background:${s.need ? '#86C4E1' : '#3AA0CD'}`)}></span>
               </span>
             </div>
           )
         })}
       </div>
-      {q.hint ? <span style={css('font-size:14px;font-weight:600;color:#A8481A')}>{q.hint}</span> : <span style={css('font-size:14px;color:#5B6472')}>양쪽 모두 충분히 걸어서 지난 측정과 변화를 판단할 수 있어요</span>}
+      {q.hint ? <span style={css('font-size:14px;font-weight:600;color:#24789F')}>{q.hint}</span> : <span style={css('font-size:14px;color:#5B6472')}>양쪽 모두 충분히 걸어서 지난 측정과 변화를 판단할 수 있어요</span>}
       {q.judgeNote ? <span style={css('font-size:13px;color:#5B6472')}>{q.judgeNote}</span> : null}
       {ex ? <span style={css('font-size:13px;line-height:1.5;color:#5B6472')}>{excludeText(ex)}</span> : null}
     </div>
